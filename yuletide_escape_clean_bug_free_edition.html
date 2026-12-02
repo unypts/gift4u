@@ -1,0 +1,2160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Yuletide Escape — Three Doors to You</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #0b0f17;
+      color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow: hidden;
+      height: 100dvh;
+      width: 100vw;
+    }
+
+    .font-pixel {
+      font-family: 'Silkscreen', monospace;
+      letter-spacing: -0.02em;
+    }
+
+    .font-serif-letter {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    svg {
+      shape-rendering: crispEdges;
+    }
+
+    .pixel-btn {
+      border: 2px solid #fbbf24;
+      box-shadow: 0 3px 0 #78350f;
+      transition: background-color 0.15s ease;
+    }
+    .pixel-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #78350f;
+    }
+
+    /* Calm Yellow-Line Hover Feedback — Zero Pop-Up or Scale Bounce */
+    .hotspot {
+      cursor: pointer;
+    }
+    .hotspot .hover-outline {
+      opacity: 0;
+      stroke: #facc15;
+      stroke-width: 3;
+      fill: rgba(250, 204, 21, 0.06);
+      transition: opacity 0.15s ease;
+      pointer-events: none;
+    }
+    .hotspot:hover .hover-outline,
+    .hotspot:focus-visible .hover-outline {
+      opacity: 1;
+    }
+
+    /* Ultra-Lightweight Stepped Pixel Fire (Zero Blur / Zero Lag) */
+    @keyframes pixelFlameStep {
+      0%, 100% { transform: translateY(0px); }
+      33% { transform: translateY(-2px); }
+      66% { transform: translateY(1px); }
+    }
+    .pixel-flame-a {
+      animation: pixelFlameStep 1.2s steps(1, end) infinite;
+    }
+    .pixel-flame-b {
+      animation: pixelFlameStep 1.2s steps(1, end) -0.4s infinite;
+    }
+    .pixel-flame-c {
+      animation: pixelFlameStep 1.2s steps(1, end) -0.8s infinite;
+    }
+
+    /* Calm Stepped Star Twinkle */
+    @keyframes pixelTwinkle {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+    .star-twinkle {
+      animation: pixelTwinkle 3.2s steps(2, end) infinite;
+    }
+
+    /* Smooth Calm Door Opening */
+    @keyframes doorSwingOpen {
+      0% { transform: perspective(1200px) rotateY(0deg); }
+      100% { transform: perspective(1200px) rotateY(-76deg); }
+    }
+    .door-open-left {
+      transform-origin: left center;
+      animation: doorSwingOpen 1.4s ease-out forwards;
+    }
+
+    @keyframes goldenSpill {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    .golden-spill {
+      animation: goldenSpill 1.2s ease-out forwards;
+    }
+
+    .parchment-card {
+      background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), inset 0 0 30px rgba(180, 83, 9, 0.16);
+    }
+
+    .cozy-panel {
+      background: #131926;
+      border: 2px solid #d97706;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.85);
+    }
+
+    @keyframes calmFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .calm-modal-enter {
+      animation: calmFadeIn 0.18s ease-out forwards;
+    }
+
+    #snow-canvas {
+      pointer-events: none;
+    }
+
+    .inv-slot-selected {
+      border-color: #facc15 !important;
+      background: #292014 !important;
+      box-shadow: inset 0 0 0 2px #facc15;
+    }
+    .inv-slot-combine {
+      border-color: #34d399 !important;
+      box-shadow: inset 0 0 0 2px #34d399;
+    }
+  </style>
+</head>
+<body class="flex flex-col justify-between relative select-none">
+
+  <!-- Calm Pixel Snow Overlay -->
+  <canvas id="snow-canvas" class="fixed inset-0 z-30 w-full h-full"></canvas>
+
+  <!-- START SCREEN OVERLAY -->
+  <div id="start-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0b0f17]">
+    <div class="max-w-xl w-full cozy-panel p-6 sm:p-9 text-center relative">
+      <div class="flex justify-center mb-4">
+        <div class="w-16 h-16 bg-[#1e1b18] border-2 border-amber-400 flex items-center justify-center">
+          <svg class="w-11 h-11" viewBox="0 0 16 16" fill="none">
+            <rect x="7" y="1" width="2" height="14" fill="#facc15"/>
+            <rect x="1" y="7" width="14" height="2" fill="#facc15"/>
+            <rect x="4" y="4" width="8" height="8" fill="#fde047"/>
+            <rect x="6" y="6" width="4" height="4" fill="#dc2626"/>
+          </svg>
+        </div>
+      </div>
+
+      <p class="font-pixel text-[11px] sm:text-xs uppercase tracking-widest text-amber-300 mb-2">A Cozy Pixel Holiday Escape</p>
+      <h1 class="font-pixel text-2xl sm:text-4xl font-bold text-amber-200 mb-4 leading-snug">
+        Yuletide Escape
+      </h1>
+      <p class="font-serif-letter italic text-lg sm:text-xl text-amber-100/90 mb-6">
+        “Three quiet Christmas rooms stand between you and a letter waiting beyond the final winter door...”
+      </p>
+
+      <div class="grid grid-cols-3 gap-2.5 text-left mb-7 bg-[#0d121c] p-3.5 border-2 border-amber-500/30">
+        <div class="p-2 bg-[#161d2b] border border-amber-500/20">
+          <div class="font-pixel text-amber-300 text-[11px] mb-1">1. Look</div>
+          <div class="text-slate-300 text-xs">Hover objects to highlight in yellow & tap.</div>
+        </div>
+        <div class="p-2 bg-[#161d2b] border border-amber-500/20">
+          <div class="font-pixel text-amber-300 text-[11px] mb-1">2. Combine</div>
+          <div class="text-slate-300 text-xs">Pair items in your satchel to craft tools.</div>
+        </div>
+        <div class="p-2 bg-[#161d2b] border border-amber-500/20">
+          <div class="font-pixel text-amber-300 text-[11px] mb-1">3. Unlock</div>
+          <div class="text-slate-300 text-xs">Solve each lock & open all 3 festive doors.</div>
+        </div>
+      </div>
+
+      <button id="btn-start-game" class="w-full sm:w-auto px-9 py-3.5 pixel-btn font-pixel text-sm sm:text-base text-slate-950 bg-amber-300 hover:bg-amber-200 cursor-pointer">
+        Enter Room I
+      </button>
+    </div>
+  </div>
+
+  <!-- TOP HUD BAR -->
+  <header class="relative z-40 flex items-center justify-between px-3 sm:px-6 py-2.5 bg-[#0f141f] border-b-2 border-amber-500/35">
+    <div class="flex items-center gap-2.5 sm:gap-4">
+      <div class="flex items-center gap-1.5">
+        <span id="badge-lvl-1" class="px-2.5 py-1 text-xs font-pixel bg-amber-300 text-slate-950 border border-amber-200">I</span>
+        <span id="badge-lvl-2" class="px-2.5 py-1 text-xs font-pixel bg-slate-800 text-slate-400 border border-slate-700">II</span>
+        <span id="badge-lvl-3" class="px-2.5 py-1 text-xs font-pixel bg-slate-800 text-slate-400 border border-slate-700">III</span>
+      </div>
+      <div>
+        <h2 id="room-title" class="font-pixel text-xs sm:text-base text-amber-200 leading-tight">Cozy Hearth & Pine</h2>
+        <p id="room-subtitle" class="text-[11px] sm:text-xs text-amber-100/70 hidden sm:block">Search the hearth, crown the tree, and unlock the Pine Door.</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 sm:gap-3">
+      <button id="btn-hint" class="flex items-center gap-1.5 px-3 sm:px-4 py-2 bg-[#1c2436] hover:bg-[#263147] border-2 border-amber-400/70 text-amber-200 font-pixel text-[11px] sm:text-xs cursor-pointer">
+        <span>Hint</span>
+        <span id="hint-tier-pill" class="px-1.5 py-0.5 text-[10px] bg-amber-400/20 text-amber-300">1/4</span>
+      </button>
+
+      <button id="btn-audio" title="Toggle Music & SFX" class="p-2 bg-[#1c2436] hover:bg-[#263147] border-2 border-amber-500/35 text-amber-200 cursor-pointer">
+        <svg id="icon-sound-on" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+        </svg>
+        <svg id="icon-sound-off" class="w-4 h-4 sm:w-5 sm:h-5 hidden text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN INTERACTIVE ROOM STAGE -->
+  <main class="relative flex-1 w-full h-full flex items-center justify-center overflow-hidden bg-[#0b0f17]">
+    <div id="toast-banner" class="pointer-events-none fixed top-16 left-1/2 -translate-x-1/2 z-40 max-w-lg w-[92%] transition-opacity duration-200 opacity-0">
+      <div class="cozy-panel px-4 py-2.5 text-center border-2 border-yellow-300/80">
+        <p id="toast-text" class="text-xs sm:text-sm text-amber-100 font-medium"></p>
+      </div>
+    </div>
+
+    <div id="room-stage" class="w-full h-full flex items-center justify-center p-1 sm:p-3">
+      <div id="svg-room-wrapper" class="w-full h-full max-w-[1280px] max-h-[760px] flex items-center justify-center overflow-hidden border-2 border-amber-500/35 bg-[#121824] relative">
+        <!-- Room SVG injected dynamically -->
+      </div>
+    </div>
+  </main>
+
+  <!-- BOTTOM INVENTORY & ACTION BAR -->
+  <footer class="relative z-40 bg-[#0f141f] border-t-2 border-amber-500/35 px-3 sm:px-6 py-2.5">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div class="flex items-center gap-2 overflow-x-auto w-full sm:w-auto justify-center sm:justify-start py-0.5" id="inventory-bar">
+        <!-- 6 Inventory Slots -->
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0 min-h-[38px]" id="inventory-controls">
+        <span id="selected-item-label" class="text-xs text-slate-400 px-2">Hover an object to highlight in yellow & tap to open</span>
+        <button id="btn-inspect-item" class="hidden px-3 py-1.5 bg-[#1e293b] hover:bg-[#334155] border border-amber-400/60 text-amber-200 font-pixel text-[11px] cursor-pointer">
+          Examine
+        </button>
+        <button id="btn-combine-item" class="hidden px-3 py-1.5 bg-emerald-950 hover:bg-emerald-900 border border-emerald-400 text-emerald-200 font-pixel text-[11px] cursor-pointer">
+          Combine
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CLOSE-UP PUZZLE / INSPECTION MODAL -->
+  <div id="puzzle-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/70">
+    <div class="cozy-panel calm-modal-enter max-w-xl w-full overflow-hidden flex flex-col max-h-[90dvh]">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b-2 border-amber-500/25 bg-[#0d121c]">
+        <h3 id="modal-title" class="font-pixel text-xs sm:text-base text-amber-200">Inspecting Object</h3>
+        <button id="btn-close-modal" class="px-2.5 py-1 bg-[#1e293b] hover:bg-red-950 text-amber-200 border border-amber-500/40 font-pixel text-xs cursor-pointer" aria-label="Close">
+          X
+        </button>
+      </div>
+      <div id="modal-body" class="p-5 sm:p-6 overflow-y-auto space-y-4 text-slate-200">
+        <!-- Injected dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- PROGRESSIVE 4-TIER HINT MODAL -->
+  <div id="hint-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70">
+    <div class="cozy-panel calm-modal-enter max-w-md w-full p-5 sm:p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-amber-500/25 pb-3">
+        <div>
+          <h3 class="font-pixel text-sm sm:text-base text-amber-200">Fireside Hints</h3>
+          <p id="hint-step-subtitle" class="text-xs text-amber-100/70 mt-0.5">Current Objective</p>
+        </div>
+        <button id="btn-close-hint" class="px-2.5 py-1 bg-[#1e293b] text-amber-200 border border-amber-500/40 font-pixel text-xs cursor-pointer">
+          X
+        </button>
+      </div>
+
+      <div id="hint-list" class="space-y-2.5 max-h-[55vh] overflow-y-auto pr-1"></div>
+
+      <div class="pt-2 flex items-center justify-between gap-3 border-t border-amber-500/25">
+        <span id="hint-progress-text" class="text-xs text-slate-400">Tier 1 of 4 revealed</span>
+        <button id="btn-next-hint" class="px-4 py-2 pixel-btn bg-amber-300 text-slate-950 font-pixel text-xs cursor-pointer">
+          Next Hint
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEVEL TRANSITION OVERLAY -->
+  <div id="transition-overlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#090d16] pointer-events-none transition-opacity duration-500">
+    <div id="transition-card" class="opacity-0 transition-opacity duration-500 text-center px-6 py-8 cozy-panel max-w-md mx-4">
+      <p id="trans-eyebrow" class="font-pixel text-xs text-amber-300 mb-2">Door Unlocked</p>
+      <h2 id="trans-title" class="font-pixel text-lg sm:text-2xl text-white mb-2">Entering Next Room</h2>
+      <p id="trans-desc" class="font-serif-letter italic text-lg text-amber-100/90">Warm golden light spills across the threshold...</p>
+    </div>
+  </div>
+
+  <!-- GRAND FINALE: THE ROMANTIC LETTER (LOCKED UNTIL ALL 3 LEVELS COMPLETED) -->
+  <div id="finale-screen" class="fixed inset-0 z-50 hidden flex-col items-center justify-center p-4 sm:p-8 bg-[#090d18] overflow-y-auto">
+    <div id="envelope-stage" class="relative z-10 max-w-lg w-full text-center space-y-6 my-auto calm-modal-enter">
+      <div class="space-y-2">
+        <p class="font-pixel text-xs text-amber-300">Beyond the Final Door</p>
+        <h2 class="font-pixel text-xl sm:text-3xl text-amber-100 leading-snug">A Letter Beneath the Winter Stars</h2>
+        <p class="text-sm text-amber-100/80">Every door has opened. Tap the crimson wax seal to read what waited for you.</p>
+      </div>
+
+      <div id="wax-seal-trigger" class="mx-auto w-full max-w-md cursor-pointer">
+        <svg viewBox="0 0 140 90" class="w-full border-2 border-amber-400 bg-[#fef3c7]">
+          <rect x="2" y="2" width="136" height="86" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+          <path d="M4 86 L70 46 L136 86" fill="none" stroke="#d97706" stroke-width="2"/>
+          <path d="M4 4 L70 50 L136 4 Z" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+          <rect x="58" y="38" width="24" height="24" fill="#991b1b" stroke="#fca5a5" stroke-width="1.5"/>
+          <rect x="64" y="45" width="4" height="4" fill="#fde047"/>
+          <rect x="72" y="45" width="4" height="4" fill="#fde047"/>
+          <rect x="64" y="49" width="12" height="4" fill="#fde047"/>
+          <rect x="68" y="53" width="4" height="4" fill="#fde047"/>
+          <text x="70" y="79" text-anchor="middle" fill="#78350f" font-family="Silkscreen, monospace" font-size="5.5">TAP SEAL TO OPEN</text>
+        </svg>
+      </div>
+    </div>
+
+    <div id="letter-stage" class="hidden relative z-10 max-w-2xl w-full my-auto calm-modal-enter">
+      <div class="parchment-card p-6 sm:p-11 text-stone-900 border-4 border-amber-600/80 relative">
+        <div class="flex items-center justify-center gap-3 mb-5 text-amber-800">
+          <span class="h-0.5 w-12 bg-amber-800/40"></span>
+          <svg class="w-6 h-6" viewBox="0 0 12 12">
+            <rect x="2" y="2" width="3" height="2" fill="#991b1b"/>
+            <rect x="7" y="2" width="3" height="2" fill="#991b1b"/>
+            <rect x="1" y="4" width="10" height="3" fill="#991b1b"/>
+            <rect x="3" y="7" width="6" height="2" fill="#991b1b"/>
+            <rect x="5" y="9" width="2" height="2" fill="#991b1b"/>
+          </svg>
+          <span class="h-0.5 w-12 bg-amber-800/40"></span>
+        </div>
+
+        <p class="font-pixel text-[10px] sm:text-xs uppercase tracking-widest text-amber-900/80 text-center mb-2">Christmas Eve, Beneath the Winter Stars</p>
+        <h2 class="font-serif-letter text-3xl sm:text-4xl font-bold text-center text-red-950 mb-6">My Dearest Love,</h2>
+
+        <div class="font-serif-letter text-lg sm:text-xl leading-relaxed text-stone-800 space-y-4">
+          <p>
+            If you are reading this letter, it means you found every hidden key, solved every quiet riddle, and unlocked all three winter doors—just as you have unlocked every corner of my heart.
+          </p>
+          <p>
+            Like the warm hearth in the first room, your presence turns even the coldest winter night into a place of peace, comfort, and home. Like the candlelit study, every quiet moment we share is filled with warmth, patience, and wonder I treasure more than words can hold.
+          </p>
+          <p>
+            And beneath a sky full of countless stars, there is still only one light I ever wish to follow—yours. Thank you for being my favorite adventure, my calm in every storm, and the greatest gift of every season.
+          </p>
+          <p class="pt-3 italic text-red-950 font-semibold text-xl sm:text-2xl">
+            Merry Christmas, my love. Always and through every door ahead,
+          </p>
+          <p class="font-pixel text-xs sm:text-sm text-amber-950 pt-1">
+            Forever Yours ♥
+          </p>
+        </div>
+
+        <div class="mt-8 pt-5 border-t-2 border-amber-900/20 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <span class="text-xs text-amber-900/75 italic">All 3 Yuletide Rooms Completed</span>
+          <button id="btn-replay-game" class="px-5 py-2.5 bg-red-900 hover:bg-red-800 text-amber-100 font-pixel text-xs border-2 border-amber-300 cursor-pointer">
+            Play Again
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================================================
+    // 1. WEB AUDIO SYNTHESIZER (Calm Music Box & Gentle Tactile Foley)
+    // ==========================================================================
+    class SoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.muted = false;
+        this.ambientTimer = null;
+        this.noteIndex = 0;
+        this.melody = [
+          392.00, 493.88, 587.33, 659.25, 587.33, 493.88, 392.00, 329.63,
+          392.00, 493.88, 659.25, 783.99, 659.25, 587.33, 493.88, 392.00
+        ];
+      }
+
+      init() {
+        try {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume();
+          }
+          this.startAmbientLoop();
+        } catch (e) {}
+      }
+
+      toggleMute() {
+        this.muted = !this.muted;
+        document.getElementById('icon-sound-on').classList.toggle('hidden', this.muted);
+        document.getElementById('icon-sound-off').classList.toggle('hidden', !this.muted);
+        if (!this.muted && !this.ctx) this.init();
+      }
+
+      startAmbientLoop() {
+        if (this.ambientTimer) return;
+        this.ambientTimer = setInterval(() => {
+          if (this.muted || !this.ctx || this.ctx.state !== 'running') return;
+          const freq = this.melody[this.noteIndex % this.melody.length];
+          this.noteIndex++;
+          this.playBellNote(freq, 2.0, 0.025);
+        }, 1200);
+      }
+
+      playBellNote(freq, duration = 1.2, volume = 0.07) {
+        if (this.muted || !this.ctx) return;
+        try {
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(volume, now + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration);
+        } catch (e) {}
+      }
+
+      playClick() {
+        if (this.muted || !this.ctx) return;
+        try {
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(480, now);
+          osc.frequency.exponentialRampToValueAtTime(220, now + 0.05);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.055);
+        } catch (e) {}
+      }
+
+      playDialTick() {
+        if (this.muted || !this.ctx) return;
+        try {
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(740, now);
+          osc.frequency.exponentialRampToValueAtTime(420, now + 0.035);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.04);
+        } catch (e) {}
+      }
+
+      playCombine() {
+        [523.25, 659.25, 783.99].forEach((freq, i) => {
+          setTimeout(() => this.playBellNote(freq, 0.75, 0.07), i * 80);
+        });
+      }
+
+      playUnlock() {
+        [587.33, 783.99, 1046.5].forEach((freq, i) => {
+          setTimeout(() => this.playBellNote(freq, 0.9, 0.08), i * 95);
+        });
+      }
+
+      playDoorOpen() {
+        [392.00, 493.88, 587.33, 783.99].forEach((freq, i) => {
+          setTimeout(() => this.playBellNote(freq, 1.5, 0.07), i * 130);
+        });
+      }
+    }
+
+    const sound = new SoundEngine();
+
+    // ==========================================================================
+    // 2. CALM PIXEL SNOW OVERLAY
+    // ==========================================================================
+    function initSnow() {
+      const canvas = document.getElementById('snow-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const flakes = Array.from({ length: 42 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        size: Math.random() > 0.5 ? 3 : 2,
+        speedY: 0.35 + Math.random() * 0.4,
+        drift: (Math.random() - 0.5) * 0.2
+      }));
+
+      function drawSnow() {
+        ctx.clearRect(0, 0, width, height);
+        ctx.fillStyle = 'rgba(248, 250, 252, 0.45)';
+        for (const f of flakes) {
+          f.y += f.speedY;
+          f.x += f.drift;
+          if (f.y > height) {
+            f.y = -4;
+            f.x = Math.random() * width;
+          }
+          if (f.x > width) f.x = 0;
+          if (f.x < 0) f.x = width;
+          ctx.fillRect(Math.round(f.x), Math.round(f.y), f.size, f.size);
+        }
+        requestAnimationFrame(drawSnow);
+      }
+      drawSnow();
+    }
+
+    // ==========================================================================
+    // 3. ITEMS & BIDIRECTIONAL COMBINATIONS REGISTRY
+    // ==========================================================================
+    const ITEMS = {
+      // Room 1 Items
+      brass_key: {
+        id: 'brass_key',
+        name: 'Small Brass Key',
+        desc: 'A warm pixel brass key found inside the red stocking. Fits the wooden side drawer.',
+        icon: `<svg viewBox="0 0 16 16" class="w-8 h-8"><rect x="2" y="5" width="5" height="6" fill="#facc15"/><rect x="4" y="7" width="1" height="2" fill="#1e1b18"/><rect x="7" y="7" width="7" height="2" fill="#facc15"/><rect x="11" y="9" width="1" height="2" fill="#facc15"/><rect x="13" y="9" width="1" height="2" fill="#facc15"/></svg>`
+      },
+      star_charm: {
+        id: 'star_charm',
+        name: 'Gilded Star Charm',
+        desc: 'An engraved star charm from the side drawer. Combine with the Silver Star Topper.',
+        combinations: { silver_star: 'crown_star' },
+        icon: `<svg viewBox="0 0 16 16" class="w-8 h-8"><rect x="6" y="2" width="4" height="12" fill="#f59e0b"/><rect x="2" y="6" width="12" height="4" fill="#f59e0b"/><rect x="5" y="5" width="6" height="6" fill="#fde047"/></svg>`
+      },
+      silver_star: {
+        id: 'silver_star',
+        name: 'Silver Star Topper',
+        desc: 'A silver star topper from the hearth mantel. Combine with the Gilded Star Charm.',
+        combinations: { star_charm: 'crown_star' },
+        icon: `<svg viewBox="0 0 16 16" class="w-8 h-8"><rect x="7" y="2" width="2" height="12" fill="#e2e8f0"/><rect x="2" y="7" width="12" height="2" fill="#e2e8f0"/><rect x="5" y="5" width="6" height="6" fill="#f8fafc"/></svg>`
+      },
+      crown_star: {
+        id: 'crown_star',
+        name: 'Radiant Crown Star',
+        desc: 'A completed tree-topper star! Select it and tap the Christmas tree to light the baubles.',
+        icon: `<svg viewBox="0 0 16 16" class="w-8 h-8"><rect x="7" y="1" width="2" height="14" fill="#fef08a"/><rect x="1" y="7" width="14" height="2" fill="#fef08a"/><rect x="4" y="4" width="8" height="8" fill="#facc15"/><rect x="6" y="6" width="4" height="4" fill="#ffffff"/></svg>`
+      },
+
+      // Room 2 Items
+      matches: {
+        id: 'matches',
+        name: 'Box of Matches',
+        desc: 'Dry cedar matches from the bookshelf. Combine with the Candle & Flint Striker.',
+        combinations: { flint_box: 'lit_candle' },
+        icon: `<svg viewBox="0 0 16 16" class="w-8 h-8"><rect x="3" y="4" width="10" height="8" fill="#991b1b" stroke="#fde047" stroke-width="1"/><rect x="6" y="2" width="1" height="3" fill="#ef4444"/><rect x="9" y="2" width="1" height="3" fill="#ef4444"/></svg>`
+      },
+      flint_box: {
+        id: 'flint_box',
+        name: 'Candle & Flint Striker',
+        desc: 'A beeswax candle with a flint striker. Combine with the Box of Matches.',
+        combinations: { matches: 'lit_candle' },
+        icon: `<svg viewBox="0 0 16 16" class="w-8 h-8"><rect x="6" y="6" width="4" height="8" fill="#fef3c7"/><rect x="7" y="4" width="2" height="2" fill="#78350f"/><rect x="4" y="13" width="8" height="2" fill="#d97706"/></svg>`
+      },
+      lit_candle: {
+        id: 'lit_candle',
+        name: 'Warm Lit Candle',
+        desc: 'Glowing warmly! Select it and tap the Frosted Window & Parchment to reveal the symbol cipher.',
+        icon: `<svg viewBox="0 0 16 16" class="w-8 h-8"><rect x="7" y="2" width="2" height="3" fill="#facc15"/><rect x="6" y="3" width="4" height="2" fill="#f97316"/><rect x="6" y="6" width="4" height="8" fill="#fef3c7"/><rect x="4" y="13" width="8" height="2" fill="#d97706"/></svg>`
+      },
+      study_key: {
+        id: 'study_key',
+        name: 'Crimson Study Key',
+        desc: 'An ornate key released from the desk lockbox. Unlocks the Crimson Study Door.',
+        icon: `<svg viewBox="0 0 16 16" class="w-8 h-8"><rect x="2" y="4" width="6" height="8" fill="#f87171"/><rect x="4" y="6" width="2" height="4" fill="#450a0a"/><rect x="8" y="7" width="6" height="2" fill="#facc15"/><rect x="11" y="9" width="1" height="3" fill="#facc15"/><rect x="13" y="9" width="1" height="3" fill="#facc15"/></svg>`
+      },
+
+      // Room 3 Items
+      sun_shard: {
+        id: 'sun_shard',
+        name: 'Stained-Glass Sun Shard',
+        desc: 'A warm amber glass shard from the frost planter. Combine with the Brass Telescope Lens.',
+        combinations: { brass_lens: 'starlight_lens' },
+        icon: `<svg viewBox="0 0 16 16" class="w-8 h-8"><rect x="5" y="3" width="6" height="10" fill="#facc15"/><rect x="3" y="5" width="10" height="6" fill="#f59e0b"/><rect x="6" y="6" width="4" height="4" fill="#fef9c3"/></svg>`
+      },
+      brass_lens: {
+        id: 'brass_lens',
+        name: 'Brass Telescope Lens',
+        desc: 'A polished optical lens from the gramophone table. Combine with the Stained-Glass Sun Shard.',
+        combinations: { sun_shard: 'starlight_lens' },
+        icon: `<svg viewBox="0 0 16 16" class="w-8 h-8"><rect x="3" y="3" width="10" height="10" fill="#bae6fd" stroke="#facc15" stroke-width="2"/><rect x="6" y="6" width="4" height="4" fill="#ffffff"/></svg>`
+      },
+      starlight_lens: {
+        id: 'starlight_lens',
+        name: 'Starlight Focusing Lens',
+        desc: 'Focused optical crystal! Select it and tap the Four Hanging Chimes to reveal the melody order.',
+        icon: `<svg viewBox="0 0 16 16" class="w-8 h-8"><rect x="3" y="3" width="10" height="10" fill="#fef08a" stroke="#f59e0b" stroke-width="2"/><rect x="7" y="1" width="2" height="14" fill="#fde047"/><rect x="1" y="7" width="14" height="2" fill="#fde047"/></svg>`
+      },
+      ornament_core: {
+        id: 'ornament_core',
+        name: 'Filigree Key Frame',
+        desc: 'An ornate silver key frame released by the chimes. Combine with the Golden Star Crest.',
+        combinations: { golden_crest: 'master_key' },
+        icon: `<svg viewBox="0 0 16 16" class="w-8 h-8"><rect x="3" y="4" width="5" height="8" fill="none" stroke="#e2e8f0" stroke-width="1.5"/><rect x="8" y="7" width="6" height="2" fill="#e2e8f0"/><rect x="11" y="9" width="2" height="2" fill="#e2e8f0"/></svg>`
+      },
+      golden_crest: {
+        id: 'golden_crest',
+        name: 'Golden Star Crest',
+        desc: 'A radiant star crest released when the 4-digit Observatory Seal (8-4-1-9) aligned! Combine with the Filigree Key Frame.',
+        combinations: { ornament_core: 'master_key' },
+        icon: `<svg viewBox="0 0 16 16" class="w-8 h-8"><rect x="7" y="2" width="2" height="12" fill="#fde047"/><rect x="2" y="7" width="12" height="2" fill="#fde047"/><rect x="5" y="5" width="6" height="6" fill="#facc15"/></svg>`
+      },
+      master_key: {
+        id: 'master_key',
+        name: 'Master Yuletide Key',
+        desc: 'Radiant with warm starlight! Unlocks the Final Cathedral Christmas Door.',
+        icon: `<svg viewBox="0 0 16 16" class="w-8 h-8"><rect x="2" y="4" width="6" height="8" fill="#facc15"/><rect x="4" y="6" width="2" height="4" fill="#fef9c3"/><rect x="8" y="7" width="6" height="2" fill="#facc15"/><rect x="11" y="9" width="1" height="3" fill="#facc15"/><rect x="13" y="9" width="1" height="3" fill="#facc15"/></svg>`
+      }
+    };
+
+    const initialState = () => ({
+      level: 1,
+      inventory: [],
+      selectedItem: null,
+      combineSource: null,
+      hintTier: 1,
+      lastPuzzleStep: '',
+      doorOpening: false,
+
+      l1: {
+        foundBrassKey: false,
+        foundSilverStar: false,
+        drawerUnlocked: false,
+        treeStarPlaced: false,
+        doorUnlocked: false
+      },
+
+      l2: {
+        foundMatches: false,
+        foundFlint: false,
+        parchmentRevealed: false,
+        lockboxSolved: false,
+        doorUnlocked: false
+      },
+
+      l3: {
+        foundSunShard: false,
+        foundBrassLens: false,
+        chimesFocused: false,
+        chimesSolved: false,
+        observatoryCodeSolved: false,
+        doorUnlocked: false
+      }
+    });
+
+    let state = initialState();
+
+    // ==========================================================================
+    // 4. PROGRESSIVE 4-TIER HINT ENGINE
+    // ==========================================================================
+    function getCurrentPuzzleStep() {
+      if (state.level === 1) {
+        if (!state.l1.foundBrassKey) return 'l1_key';
+        if (!state.l1.drawerUnlocked) return 'l1_drawer';
+        if (!state.l1.foundSilverStar) return 'l1_silver_star';
+        if (!state.l1.treeStarPlaced) return 'l1_combine_tree';
+        return 'l1_door';
+      }
+      if (state.level === 2) {
+        if (!state.l2.foundMatches || !state.l2.foundFlint) return 'l2_items';
+        if (!hasItem('lit_candle') && !state.l2.parchmentRevealed) return 'l2_combine';
+        if (!state.l2.parchmentRevealed) return 'l2_window';
+        if (!state.l2.lockboxSolved) return 'l2_lockbox';
+        return 'l2_door';
+      }
+      if (state.level === 3) {
+        if (!state.l3.foundSunShard || !state.l3.foundBrassLens) return 'l3_parts';
+        if (!hasItem('starlight_lens') && !state.l3.chimesFocused) return 'l3_combine_lens';
+        if (!state.l3.chimesFocused) return 'l3_focus_chimes';
+        if (!state.l3.chimesSolved) return 'l3_ring_chimes';
+        if (!state.l3.observatoryCodeSolved) return 'l3_obs_code';
+        if (!hasItem('master_key')) return 'l3_forge_key';
+        return 'l3_door';
+      }
+      return 'l1_key';
+    }
+
+    const HINTS_DB = {
+      l1_key: {
+        title: 'Room I — Finding the Brass Key',
+        tiers: [
+          'Something metallic is tucked inside a stocking by the warm brick fireplace.',
+          'Tap the Brick Fireplace & Stockings in the center of the room.',
+          'A Small Brass Key is tucked inside the red Christmas stocking.',
+          'Click the Fireplace Stockings and take the Small Brass Key.'
+        ]
+      },
+      l1_drawer: {
+        title: 'Room I — Unlocking the Side Drawer',
+        tiers: [
+          'Your Small Brass Key fits the lock on the wooden side table.',
+          'Select Small Brass Key in your bottom satchel, then tap the Wooden Side Table.',
+          'Inside the drawer is a Gilded Star Charm needed for the tree topper.',
+          'Select Small Brass Key → click Wooden Side Table → take Gilded Star Charm.'
+        ]
+      },
+      l1_silver_star: {
+        title: 'Room I — Finding the Silver Star Topper',
+        tiers: [
+          'A silver star sits on the hearth mantel, ready to pair with your charm.',
+          'Tap the Fireplace & Stockings again to collect the Silver Star Topper.',
+          'Once you hold both star pieces, combine them in your inventory.',
+          'Click the Fireplace → take Silver Star Topper.'
+        ]
+      },
+      l1_combine_tree: {
+        title: 'Room I — Crafting & Placing the Crown Star',
+        tiers: [
+          'Combine the Gilded Star Charm and Silver Star Topper in your satchel.',
+          'Click Gilded Star Charm → Combine → Silver Star Topper to create the Radiant Crown Star.',
+          'Select the Radiant Crown Star in your satchel and tap the Pixel Christmas Tree.',
+          'Combine both star pieces into Radiant Crown Star, select it, and click the Christmas Tree.'
+        ]
+      },
+      l1_door: {
+        title: 'Room I — Decoding the 3-Digit Tree Code',
+        tiers: [
+          'Inspect the lit Christmas tree to read the ornament tag order and count the bulbs.',
+          'The tag reads: Gold bulbs first, then Red bulbs, then Blue bulbs.',
+          'Count the illuminated bulbs on the tree: 5 Gold, 3 Red, and 2 Blue.',
+          'Click the Pine Christmas Door and set the 3-digit lock to 5 - 3 - 2.'
+        ]
+      },
+
+      l2_items: {
+        title: 'Room II — Gathering Candle & Flint',
+        tiers: [
+          'Check both the bookshelf on the left and the writing desk in the center.',
+          'Tap the Bookshelf for Matches, and tap the Writing Desk for the Candle & Flint Striker.',
+          'Collect both items into your satchel before combining them.',
+          'Click the Bookshelf and the Writing Desk to collect both items.'
+        ]
+      },
+      l2_combine: {
+        title: 'Room II — Lighting the Candle',
+        tiers: [
+          'Two items in your bottom satchel combine to make a lit flame.',
+          'Click Box of Matches → Combine → Candle & Flint Striker.',
+          'Combining them crafts the Warm Lit Candle.',
+          'In inventory: Box of Matches → Combine → Candle & Flint Striker.'
+        ]
+      },
+      l2_window: {
+        title: 'Room II — Revealing the Window Symbol Key',
+        tiers: [
+          'A parchment hangs beside the frosty window—warm candle heat reveals its ink.',
+          'Select your Warm Lit Candle in the satchel, then tap the Frosted Window & Parchment.',
+          'The revealed cipher key shows: Star = 6, Holly = 2, Bell = 9, Snow = 4.',
+          'Select Warm Lit Candle → click Frosted Window to see: Star=6, Holly=2, Bell=9, Snow=4.'
+        ]
+      },
+      l2_lockbox: {
+        title: 'Room II — Solving the Desk Symbol Lockbox',
+        tiers: [
+          'A symbol lockbox sits on the writing desk showing Star, Holly, Bell, and Snow.',
+          'Convert each symbol using the window parchment key (Star=6, Holly=2, Bell=9, Snow=4).',
+          'The four numbers are 6 - 2 - 9 - 4.',
+          'Click the Writing Desk, enter 6 - 2 - 9 - 4, and claim the Crimson Study Key.'
+        ]
+      },
+      l2_door: {
+        title: 'Room II — Opening the Study Door',
+        tiers: [
+          'You hold the Crimson Study Key from the desk lockbox.',
+          'Select the Crimson Study Key in your satchel, then tap the Crimson & Brass Study Door.',
+          'Turn the key in the door lock to open the way to Room III.',
+          'Select Crimson Study Key → click the Study Door to unlock it.'
+        ]
+      },
+
+      l3_parts: {
+        title: 'Room III — Gathering Optical Parts',
+        tiers: [
+          'Two optical pieces are needed to focus starlight onto the hanging chimes.',
+          'Check the Frost Planter for the Stained-Glass Sun Shard, and the Gramophone Table for the Brass Lens.',
+          'Collect both the Stained-Glass Sun Shard and the Brass Telescope Lens.',
+          'Click the Frost Planter and the Gramophone Table to collect both items.'
+        ]
+      },
+      l3_combine_lens: {
+        title: 'Room III — Crafting the Starlight Lens',
+        tiers: [
+          'Combine the two optical pieces in your satchel to focus starlight cleanly.',
+          'Click Stained-Glass Sun Shard → Combine → Brass Telescope Lens.',
+          'This crafts the Starlight Focusing Lens.',
+          'Combine Stained-Glass Sun Shard with Brass Telescope Lens in your inventory.'
+        ]
+      },
+      l3_focus_chimes: {
+        title: 'Room III — Focusing Light on the Chimes',
+        tiers: [
+          'The hanging bells have faint star-etchings that become readable under focused starlight.',
+          'Select the Starlight Focusing Lens and tap the Four Hanging Chimes.',
+          'Focusing the lens reveals the melody order: Blue → Gold → Red → Green.',
+          'Select Starlight Focusing Lens → click Hanging Chimes to reveal: Blue → Gold → Red → Green.'
+        ]
+      },
+      l3_ring_chimes: {
+        title: 'Room III — Ringing the Chime Melody',
+        tiers: [
+          'Ring the four colored bells in the sequence shown through your lens.',
+          'The order is Blue first, Gold second, Red third, and Green fourth.',
+          'Ringing Blue → Gold → Red → Green awards the Filigree Key Frame.',
+          'Ring chimes in order: Blue → Gold → Red → Green.'
+        ]
+      },
+      l3_obs_code: {
+        title: 'Room III — The Observatory Star Dial',
+        tiers: [
+          'Check the Gramophone Table for the 4-digit observatory cipher tied to your chime melody.',
+          'The cipher pairs the 4 chime colors with digits: Blue=8, Gold=4, Red=1, Green=9.',
+          'Enter 8 - 4 - 1 - 9 on the Gramophone Observatory Dial to receive the Golden Star Crest.',
+          'Click the Gramophone Table, set the 4-digit dial to 8 - 4 - 1 - 9, and engage.'
+        ]
+      },
+      l3_forge_key: {
+        title: 'Room III — Forging the Master Key',
+        tiers: [
+          'Combine the Filigree Key Frame and the Golden Star Crest in your satchel.',
+          'Click Filigree Key Frame → Combine → Golden Star Crest.',
+          'This forges the Master Yuletide Key.',
+          'Combine Filigree Key Frame and Golden Star Crest into the Master Yuletide Key.'
+        ]
+      },
+      l3_door: {
+        title: 'Room III — The Final Cathedral Door',
+        tiers: [
+          'You hold the Master Yuletide Key!',
+          'Select the Master Yuletide Key in your satchel, then tap the Final White & Gold Door.',
+          'Turn the Master Yuletide Key in the final lock.',
+          'Select Master Yuletide Key and click the Final Door to unlock the romantic finale.'
+        ]
+      }
+    };
+
+    // ==========================================================================
+    // 5. INVENTORY & UI HELPERS
+    // ==========================================================================
+    function hasItem(id) {
+      return state.inventory.includes(id);
+    }
+
+    function addItem(id) {
+      if (!hasItem(id)) {
+        state.inventory.push(id);
+        state.selectedItem = id;
+        state.combineSource = null;
+        sound.playBellNote(783.99, 0.7, 0.08);
+        showToast(`Collected: ${ITEMS[id].name}`);
+        renderInventory();
+      }
+    }
+
+    function removeItem(id) {
+      state.inventory = state.inventory.filter(item => item !== id);
+      if (state.selectedItem === id) state.selectedItem = null;
+      if (state.combineSource === id) state.combineSource = null;
+      renderInventory();
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      const text = document.getElementById('toast-text');
+      text.textContent = msg;
+      banner.classList.remove('opacity-0');
+      banner.classList.add('opacity-100');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.remove('opacity-100');
+        banner.classList.add('opacity-0');
+      }, 3200);
+    }
+
+    function renderInventory() {
+      const bar = document.getElementById('inventory-bar');
+      bar.innerHTML = '';
+
+      for (let i = 0; i < 6; i++) {
+        const itemId = state.inventory[i];
+        const slot = document.createElement('button');
+        slot.className = 'w-12 h-12 sm:w-14 sm:h-14 bg-[#161d2b] border-2 border-slate-700 flex items-center justify-center relative shrink-0 cursor-pointer';
+
+        if (itemId) {
+          const item = ITEMS[itemId];
+          slot.innerHTML = item.icon;
+          slot.title = item.name;
+
+          if (state.selectedItem === itemId) {
+            slot.classList.add('inv-slot-selected');
+          }
+          if (state.combineSource && state.combineSource !== itemId) {
+            slot.classList.add('inv-slot-combine');
+          }
+
+          slot.addEventListener('click', () => {
+            sound.playClick();
+            handleInventorySlotClick(itemId);
+          });
+        } else {
+          slot.innerHTML = `<span class="w-1.5 h-1.5 bg-slate-700"></span>`;
+          slot.disabled = true;
+          slot.classList.remove('cursor-pointer');
+        }
+        bar.appendChild(slot);
+      }
+
+      const label = document.getElementById('selected-item-label');
+      const btnInspect = document.getElementById('btn-inspect-item');
+      const btnCombine = document.getElementById('btn-combine-item');
+
+      if (state.combineSource) {
+        const srcItem = ITEMS[state.combineSource];
+        label.innerHTML = `<span class="text-emerald-300 font-semibold">Tap another item to combine with ${srcItem.name}...</span>`;
+        btnInspect.classList.add('hidden');
+        btnCombine.textContent = 'Cancel';
+        btnCombine.classList.remove('hidden');
+      } else if (state.selectedItem && ITEMS[state.selectedItem]) {
+        const item = ITEMS[state.selectedItem];
+        label.innerHTML = `<span class="text-yellow-300 font-semibold">${item.name}</span>`;
+        btnInspect.classList.remove('hidden');
+        if (item.combinations && Object.keys(item.combinations).length > 0) {
+          btnCombine.textContent = 'Combine';
+          btnCombine.classList.remove('hidden');
+        } else {
+          btnCombine.classList.add('hidden');
+        }
+      } else {
+        label.textContent = 'Hover an object to highlight in yellow & tap to open';
+        btnInspect.classList.add('hidden');
+        btnCombine.classList.add('hidden');
+      }
+
+      refreshHintPill();
+    }
+
+    function handleInventorySlotClick(itemId) {
+      if (state.combineSource) {
+        if (state.combineSource === itemId) {
+          state.combineSource = null;
+          renderInventory();
+          return;
+        }
+        const first = ITEMS[state.combineSource];
+        const resultId = first.combinations ? first.combinations[itemId] : null;
+        if (resultId) {
+          removeItem(first.id);
+          removeItem(itemId);
+          state.combineSource = null;
+          addItem(resultId);
+          sound.playCombine();
+          showToast(`Combined into: ${ITEMS[resultId].name}!`);
+        } else {
+          state.combineSource = null;
+          state.selectedItem = itemId;
+          showToast("Those two items don't combine.");
+          renderInventory();
+        }
+        return;
+      }
+
+      state.selectedItem = state.selectedItem === itemId ? null : itemId;
+      renderInventory();
+    }
+
+    document.getElementById('btn-inspect-item').addEventListener('click', () => {
+      if (!state.selectedItem) return;
+      sound.playClick();
+      const item = ITEMS[state.selectedItem];
+      openModal(item.name, `
+        <div class="flex flex-col items-center text-center space-y-4 py-2">
+          <div class="w-20 h-20 bg-[#0d121c] border-2 border-yellow-300 flex items-center justify-center">
+            ${item.icon}
+          </div>
+          <p class="text-sm sm:text-base text-amber-100/90 leading-relaxed max-w-md">${item.desc}</p>
+        </div>
+      `);
+    });
+
+    document.getElementById('btn-combine-item').addEventListener('click', () => {
+      sound.playClick();
+      if (state.combineSource) {
+        state.combineSource = null;
+      } else if (state.selectedItem) {
+        state.combineSource = state.selectedItem;
+      }
+      renderInventory();
+    });
+
+    // ==========================================================================
+    // 6. PROGRESSIVE 4-TIER HINT MODAL LOGIC
+    // ==========================================================================
+    function refreshHintPill() {
+      const step = getCurrentPuzzleStep();
+      if (state.lastPuzzleStep !== step) {
+        state.lastPuzzleStep = step;
+        state.hintTier = 1;
+      }
+      document.getElementById('hint-tier-pill').textContent = `${state.hintTier}/4`;
+    }
+
+    function openHintModal() {
+      sound.playClick();
+      const step = getCurrentPuzzleStep();
+      if (state.lastPuzzleStep !== step) {
+        state.lastPuzzleStep = step;
+        state.hintTier = 1;
+      }
+      const data = HINTS_DB[step];
+      document.getElementById('hint-step-subtitle').textContent = data.title;
+
+      const list = document.getElementById('hint-list');
+      list.innerHTML = '';
+      const tierLabels = ['Subtle Nudge', 'Where to Look', 'Strong Clue', 'Exact Solution'];
+
+      for (let i = 0; i < state.hintTier; i++) {
+        const card = document.createElement('div');
+        card.className = `p-3 border ${
+          i === 3
+            ? 'bg-amber-950/60 border-yellow-300 text-amber-100'
+            : 'bg-[#0d121c] border-amber-500/30 text-slate-200'
+        }`;
+        card.innerHTML = `
+          <div class="font-pixel text-[10px] text-amber-300 mb-1">Hint ${i + 1}/4 — ${tierLabels[i]}</div>
+          <p class="text-xs sm:text-sm leading-relaxed">${data.tiers[i]}</p>
+        `;
+        list.appendChild(card);
+      }
+
+      document.getElementById('hint-progress-text').textContent = `Tier ${state.hintTier} of 4 revealed`;
+      const nextBtn = document.getElementById('btn-next-hint');
+      if (state.hintTier >= 4) {
+        nextBtn.textContent = 'All Revealed';
+        nextBtn.disabled = true;
+        nextBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      } else {
+        nextBtn.textContent = `Next (${state.hintTier + 1}/4)`;
+        nextBtn.disabled = false;
+        nextBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+      }
+
+      const modal = document.getElementById('hint-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    document.getElementById('btn-hint').addEventListener('click', openHintModal);
+    document.getElementById('btn-close-hint').addEventListener('click', () => {
+      sound.playClick();
+      document.getElementById('hint-modal').classList.add('hidden');
+      document.getElementById('hint-modal').classList.remove('flex');
+    });
+    document.getElementById('btn-next-hint').addEventListener('click', () => {
+      if (state.hintTier < 4) {
+        state.hintTier++;
+        refreshHintPill();
+        openHintModal();
+      }
+    });
+
+    // ==========================================================================
+    // 7. CALM MODAL CONTROLLER (NO POP-UP / NO ROOM ZOOM)
+    // ==========================================================================
+    function openModal(title, htmlContent) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = htmlContent;
+      const modal = document.getElementById('puzzle-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('puzzle-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('btn-close-modal').addEventListener('click', () => {
+      sound.playClick();
+      closeModal();
+    });
+
+    // ==========================================================================
+    // REUSABLE PIXEL-ART CHRISTMAS TREE SVG
+    // ==========================================================================
+    function renderPixelChristmasTreeSVG(x, y, lit = true) {
+      const bulbOpacity = lit ? '1' : '0.35';
+      return `
+        <g transform="translate(${x}, ${y})">
+          <rect x="36" y="388" width="148" height="12" fill="#140c08"/>
+          <rect x="86" y="368" width="48" height="22" fill="#991b1b" stroke="#facc15" stroke-width="2"/>
+          <rect x="98" y="336" width="24" height="32" fill="#451a03"/>
+
+          <!-- Tier 4 -->
+          <rect x="20" y="292" width="180" height="44" fill="#064e3b"/>
+          <rect x="32" y="264" width="156" height="28" fill="#065f46"/>
+          <rect x="20" y="328" width="16" height="8" fill="#e2e8f0"/>
+          <rect x="184" y="328" width="16" height="8" fill="#e2e8f0"/>
+
+          <!-- Tier 3 -->
+          <rect x="36" y="220" width="148" height="44" fill="#047857"/>
+          <rect x="48" y="192" width="124" height="28" fill="#065f46"/>
+          <rect x="36" y="256" width="14" height="8" fill="#e2e8f0"/>
+          <rect x="170" y="256" width="14" height="8" fill="#e2e8f0"/>
+
+          <!-- Tier 2 -->
+          <rect x="54" y="148" width="112" height="44" fill="#059669"/>
+          <rect x="66" y="120" width="88" height="28" fill="#047857"/>
+          <rect x="54" y="184" width="12" height="8" fill="#e2e8f0"/>
+          <rect x="154" y="184" width="12" height="8" fill="#e2e8f0"/>
+
+          <!-- Tier 1 -->
+          <rect x="74" y="84" width="72" height="36" fill="#10b981"/>
+          <rect x="86" y="60" width="48" height="24" fill="#059669"/>
+          <rect x="98" y="42" width="24" height="18" fill="#10b981"/>
+
+          <!-- Gold Garland -->
+          <rect x="76" y="110" width="68" height="4" fill="#fde047" opacity="0.75"/>
+          <rect x="56" y="176" width="108" height="4" fill="#fde047" opacity="0.75"/>
+          <rect x="38" y="248" width="144" height="4" fill="#fde047" opacity="0.75"/>
+          <rect x="24" y="316" width="172" height="4" fill="#fde047" opacity="0.75"/>
+
+          <!-- Crown Star -->
+          ${lit ? `
+            <g>
+              <rect x="106" y="8" width="8" height="32" fill="#fef08a"/>
+              <rect x="94" y="20" width="32" height="8" fill="#fef08a"/>
+              <rect x="100" y="14" width="20" height="20" fill="#facc15"/>
+              <rect x="106" y="20" width="8" height="8" fill="#ffffff"/>
+            </g>
+          ` : `
+            <rect x="106" y="28" width="8" height="12" fill="#78350f"/>
+          `}
+
+          <!-- 3 Red, 5 Gold, 2 Blue Ornaments -->
+          <g opacity="${bulbOpacity}">
+            <rect x="92" y="92" width="12" height="12" fill="#ef4444" stroke="#fecaca" stroke-width="1.5"/>
+            <rect x="134" y="208" width="12" height="12" fill="#ef4444" stroke="#fecaca" stroke-width="1.5"/>
+            <rect x="64" y="284" width="12" height="12" fill="#ef4444" stroke="#fecaca" stroke-width="1.5"/>
+
+            <rect x="116" y="128" width="12" height="12" fill="#facc15" stroke="#fef9c3" stroke-width="1.5"/>
+            <rect x="74" y="156" width="12" height="12" fill="#facc15" stroke="#fef9c3" stroke-width="1.5"/>
+            <rect x="104" y="228" width="12" height="12" fill="#facc15" stroke="#fef9c3" stroke-width="1.5"/>
+            <rect x="152" y="296" width="12" height="12" fill="#facc15" stroke="#fef9c3" stroke-width="1.5"/>
+            <rect x="106" y="302" width="12" height="12" fill="#facc15" stroke="#fef9c3" stroke-width="1.5"/>
+
+            <rect x="82" y="206" width="12" height="12" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.5"/>
+            <rect x="128" y="274" width="12" height="12" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.5"/>
+          </g>
+
+          <rect class="hover-outline" x="12" y="4" width="196" height="398"/>
+        </g>
+      `;
+    }
+
+    // ==========================================================================
+    // 8. ROOM 1: COZY HEARTH & PINE
+    // ==========================================================================
+    function renderLevel1() {
+      const wrapper = document.getElementById('svg-room-wrapper');
+      wrapper.innerHTML = `
+        <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+          <rect width="1200" height="530" fill="#231917"/>
+          <rect y="390" width="1200" height="140" fill="#2e1d16"/>
+          <line x1="0" y1="390" x2="1200" y2="390" stroke="#5c3a21" stroke-width="4"/>
+          <rect y="530" width="1200" height="170" fill="#3a2216"/>
+          <line x1="0" y1="530" x2="1200" y2="530" stroke="#78350f" stroke-width="4"/>
+          <line x1="0" y1="585" x2="1200" y2="585" stroke="#29170e" stroke-width="3"/>
+          <line x1="0" y1="640" x2="1200" y2="640" stroke="#29170e" stroke-width="3"/>
+
+          <!-- Winter Window -->
+          <g transform="translate(315, 70)">
+            <rect x="0" y="0" width="112" height="160" fill="#0f172a" stroke="#78350f" stroke-width="6"/>
+            <rect x="76" y="24" width="16" height="16" fill="#fef08a"/>
+            <rect x="4" y="128" width="104" height="28" fill="#e2e8f0"/>
+            <rect x="54" y="0" width="4" height="160" fill="#78350f"/>
+            <rect x="0" y="78" width="112" height="4" fill="#78350f"/>
+          </g>
+
+          <!-- HOTSPOT 1: PIXEL CHRISTMAS TREE -->
+          <g id="hs-l1-tree" class="hotspot">
+            ${renderPixelChristmasTreeSVG(65, 138, state.l1.treeStarPlaced)}
+          </g>
+
+          <!-- HOTSPOT 2: BRICK FIREPLACE & STOCKINGS -->
+          <g id="hs-l1-fireplace" class="hotspot" transform="translate(445, 225)">
+            <rect x="30" y="-225" width="200" height="230" fill="#2c1d18"/>
+            <rect x="65" y="-170" width="130" height="90" fill="#1e3a5f" stroke="#d97706" stroke-width="6"/>
+            <rect x="150" y="-148" width="14" height="14" fill="#fef08a"/>
+            <polygon points="75,-85 115,-135 155,-85" fill="#cbd5e1"/>
+
+            <rect x="0" y="16" width="260" height="289" fill="#573126" stroke="#291711" stroke-width="4"/>
+            <rect x="-14" y="0" width="288" height="20" fill="#78350f" stroke="#451a03" stroke-width="3"/>
+
+            <!-- Mantel Candles & Silver Star -->
+            <rect x="24" y="-24" width="10" height="24" fill="#fef3c7"/>
+            <rect x="27" y="-32" width="4" height="6" fill="#facc15" class="pixel-flame-a"/>
+            <rect x="44" y="-18" width="10" height="18" fill="#dc2626"/>
+            <rect x="47" y="-26" width="4" height="6" fill="#facc15" class="pixel-flame-b"/>
+            ${!state.l1.foundSilverStar ? `
+              <rect x="218" y="-16" width="16" height="16" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+            ` : ''}
+
+            <!-- Firebox & Lag-Free Pixel Fire -->
+            <rect x="52" y="135" width="156" height="170" fill="#0d0a09" stroke="#291711" stroke-width="4"/>
+            <rect x="74" y="276" width="112" height="14" fill="#451a03"/>
+            <rect x="86" y="266" width="88" height="12" fill="#5c2408"/>
+
+            <g class="pixel-flame-a">
+              <rect x="88" y="226" width="20" height="40" fill="#ea580c"/>
+              <rect x="92" y="210" width="12" height="16" fill="#f97316"/>
+              <rect x="94" y="234" width="8" height="32" fill="#facc15"/>
+            </g>
+            <g class="pixel-flame-b">
+              <rect x="116" y="206" width="28" height="60" fill="#ea580c"/>
+              <rect x="122" y="188" width="16" height="18" fill="#f97316"/>
+              <rect x="126" y="176" width="8" height="12" fill="#facc15"/>
+              <rect x="122" y="218" width="16" height="48" fill="#fde047"/>
+            </g>
+            <g class="pixel-flame-c">
+              <rect x="150" y="224" width="22" height="42" fill="#ea580c"/>
+              <rect x="154" y="208" width="12" height="16" fill="#f97316"/>
+              <rect x="156" y="234" width="8" height="32" fill="#facc15"/>
+            </g>
+
+            <!-- 3 Hanging Stockings -->
+            <g transform="translate(42, 22)">
+              <rect x="0" y="0" width="22" height="8" fill="#f8fafc"/>
+              <rect x="2" y="8" width="18" height="28" fill="#dc2626"/>
+              <rect x="-4" y="28" width="14" height="12" fill="#dc2626"/>
+            </g>
+            <g transform="translate(119, 22)">
+              <rect x="0" y="0" width="22" height="8" fill="#f8fafc"/>
+              <rect x="2" y="8" width="18" height="28" fill="#15803d"/>
+              <rect x="-4" y="28" width="14" height="12" fill="#15803d"/>
+            </g>
+            <g transform="translate(196, 22)">
+              <rect x="0" y="0" width="22" height="8" fill="#f8fafc"/>
+              <rect x="2" y="8" width="18" height="28" fill="#d97706"/>
+              <rect x="-4" y="28" width="14" height="12" fill="#d97706"/>
+            </g>
+
+            <rect class="hover-outline" x="-18" y="-36" width="296" height="344"/>
+          </g>
+
+          <!-- Woven Rug -->
+          <rect x="355" y="572" width="420" height="72" fill="#7f1d1d" stroke="#facc15" stroke-width="3"/>
+          <rect x="371" y="582" width="388" height="52" fill="none" stroke="#fde047" stroke-width="2" stroke-dasharray="8 6"/>
+
+          <!-- HOTSPOT 3: WOODEN SIDE TABLE & LOCKED DRAWER -->
+          <g id="hs-l1-table" class="hotspot" transform="translate(745, 395)">
+            <rect x="16" y="68" width="14" height="112" fill="#451a03"/>
+            <rect x="136" y="68" width="14" height="112" fill="#451a03"/>
+            <rect x="4" y="18" width="158" height="54" fill="#78350f" stroke="#451a03" stroke-width="3"/>
+            <rect x="18" y="28" width="130" height="34" fill="#92400e" stroke="#facc15" stroke-width="2"/>
+            <rect x="75" y="37" width="16" height="16" fill="#facc15"/>
+            <rect x="81" y="42" width="4" height="7" fill="#1c1917"/>
+            <rect x="0" y="8" width="166" height="12" fill="#b45309" stroke="#451a03" stroke-width="2"/>
+            <rect x="45" y="-12" width="18" height="20" fill="#e2e8f0"/>
+            <rect x="63" y="-8" width="6" height="12" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+            <rect class="hover-outline" x="-4" y="-16" width="174" height="200"/>
+          </g>
+
+          <!-- HOTSPOT 4: PINE & BRASS CHRISTMAS DOOR -->
+          <g id="hs-l1-door" class="hotspot" transform="translate(955, 135)">
+            <rect x="-12" y="-12" width="204" height="428" fill="#451a03" stroke="#facc15" stroke-width="3"/>
+            <rect id="l1-door-spill" x="0" y="0" width="180" height="404" fill="#fef08a" opacity="0"/>
+
+            <g id="l1-door-leaf">
+              <rect x="0" y="0" width="180" height="404" fill="#064e3b" stroke="#facc15" stroke-width="3"/>
+              <rect x="22" y="24" width="136" height="145" fill="#022c22" stroke="#d97706" stroke-width="2"/>
+              <rect x="22" y="204" width="136" height="172" fill="#022c22" stroke="#d97706" stroke-width="2"/>
+              <rect x="62" y="64" width="56" height="56" fill="none" stroke="#16a34a" stroke-width="12"/>
+              <rect x="84" y="58" width="12" height="8" fill="#dc2626"/>
+              <rect x="122" y="176" width="42" height="44" fill="#facc15" stroke="#451a03" stroke-width="2"/>
+              <rect x="128" y="186" width="30" height="12" fill="#1c1917"/>
+            </g>
+            <rect class="hover-outline" x="-16" y="-16" width="212" height="436"/>
+          </g>
+        </svg>
+      `;
+
+      // Bind Room 1 Hotspots
+      document.getElementById('hs-l1-fireplace').addEventListener('click', () => {
+        sound.playClick();
+        openModal('Brick Hearth & Stockings', `
+          <div class="space-y-4 text-center">
+            <p class="text-sm text-amber-100/90">The pixel fire crackles warmly beneath three knitted Christmas stockings and a polished mantel.</p>
+            <div class="flex flex-wrap justify-center gap-3">
+              ${!state.l1.foundBrassKey ? `
+                <button id="btn-take-l1-key" class="px-4 py-2.5 pixel-btn bg-amber-300 text-slate-950 font-pixel text-xs cursor-pointer">
+                  Take Small Brass Key (Red Stocking)
+                </button>
+              ` : ''}
+              ${!state.l1.foundSilverStar ? `
+                <button id="btn-take-l1-silver" class="px-4 py-2.5 pixel-btn bg-slate-200 text-slate-950 font-pixel text-xs cursor-pointer">
+                  Take Silver Star Topper (Mantel)
+                </button>
+              ` : ''}
+              ${state.l1.foundBrassKey && state.l1.foundSilverStar ? `
+                <p class="text-xs text-emerald-300 font-semibold">✓ You collected both the Small Brass Key and the Silver Star Topper.</p>
+              ` : ''}
+            </div>
+          </div>
+        `);
+        const btnKey = document.getElementById('btn-take-l1-key');
+        if (btnKey) {
+          btnKey.addEventListener('click', () => {
+            state.l1.foundBrassKey = true;
+            addItem('brass_key');
+            closeModal();
+          });
+        }
+        const btnStar = document.getElementById('btn-take-l1-silver');
+        if (btnStar) {
+          btnStar.addEventListener('click', () => {
+            state.l1.foundSilverStar = true;
+            addItem('silver_star');
+            renderLevel1();
+            closeModal();
+          });
+        }
+      });
+
+      document.getElementById('hs-l1-table').addEventListener('click', () => {
+        sound.playClick();
+        if (!state.l1.drawerUnlocked) {
+          openModal('Locked Side Table Drawer', `
+            <div class="space-y-4 text-center">
+              <p class="text-sm text-amber-100/90">A small brass keyhole locks the side table drawer.</p>
+              <button id="btn-unlock-l1-drawer" class="px-5 py-2.5 pixel-btn bg-amber-300 text-slate-950 font-pixel text-xs cursor-pointer">
+                ${state.selectedItem === 'brass_key' ? 'Use Small Brass Key' : 'Try Drawer'}
+              </button>
+            </div>
+          `);
+          document.getElementById('btn-unlock-l1-drawer').addEventListener('click', () => {
+            if (state.selectedItem === 'brass_key') {
+              state.l1.drawerUnlocked = true;
+              removeItem('brass_key');
+              addItem('star_charm');
+              sound.playUnlock();
+              showToast('Unlocked! Found the Gilded Star Charm inside!');
+              closeModal();
+            } else {
+              showToast('Locked! Check the red stocking for a Small Brass Key.');
+            }
+          });
+        } else {
+          openModal('Side Table Drawer (Opened)', `
+            <div class="space-y-3 text-center">
+              <p class="text-xs text-emerald-300 font-semibold">✓ You retrieved the Gilded Star Charm from this drawer.</p>
+              <p class="text-xs text-slate-300">Combine the Gilded Star Charm with the Silver Star Topper in your satchel to craft the Radiant Crown Star.</p>
+            </div>
+          `);
+        }
+      });
+
+      document.getElementById('hs-l1-tree').addEventListener('click', () => {
+        sound.playClick();
+        if (!state.l1.treeStarPlaced && state.selectedItem === 'crown_star') {
+          state.l1.treeStarPlaced = true;
+          removeItem('crown_star');
+          sound.playUnlock();
+          showToast('The Radiant Crown Star lights up the tree and reveals its ornament tag!');
+          renderLevel1();
+        }
+
+        openModal('Pixel Evergreen Christmas Tree', `
+          <div class="space-y-4 text-center">
+            ${!state.l1.treeStarPlaced ? `
+              <p class="text-sm text-amber-100/90">A lush pixel pine tree. Its top mount awaits a <span class="text-yellow-300 font-semibold">Radiant Crown Star</span> (combine the Gilded Star Charm and Silver Star Topper).</p>
+            ` : `
+              <p class="text-sm text-amber-100/90">The tree shines brightly, and a golden tag hangs from a lower branch:</p>
+              <div class="parchment-card p-3.5 text-stone-900 border-2 border-amber-600 max-w-sm mx-auto">
+                <div class="font-pixel text-[11px] text-red-900 mb-1">Ornament Tag Order</div>
+                <p class="font-serif-letter italic text-lg font-bold">“First count GOLD, then RED, then BLUE.”</p>
+              </div>
+              <div class="grid grid-cols-3 gap-3 max-w-sm mx-auto">
+                <div class="p-3 bg-amber-950/70 border-2 border-yellow-300">
+                  <div class="w-5 h-5 bg-yellow-300 mx-auto mb-1"></div>
+                  <div class="font-pixel text-sm text-yellow-200">5 Gold</div>
+                </div>
+                <div class="p-3 bg-red-950/70 border-2 border-red-400">
+                  <div class="w-5 h-5 bg-red-500 mx-auto mb-1"></div>
+                  <div class="font-pixel text-sm text-red-200">3 Red</div>
+                </div>
+                <div class="p-3 bg-sky-950/70 border-2 border-sky-400">
+                  <div class="w-5 h-5 bg-sky-400 mx-auto mb-1"></div>
+                  <div class="font-pixel text-sm text-sky-200">2 Blue</div>
+                </div>
+              </div>
+            `}
+          </div>
+        `);
+      });
+
+      document.getElementById('hs-l1-door').addEventListener('click', () => {
+        sound.playClick();
+        if (state.doorOpening) return;
+        let digits = [0, 0, 0];
+
+        openModal('Pine & Brass Christmas Door', `
+          <div class="space-y-5 text-center">
+            <p class="text-sm text-amber-100/90">Enter the 3-digit code following the tree tag order (<span class="text-yellow-300">Gold • Red • Blue</span>).</p>
+            <div class="flex justify-center gap-3">
+              ${[0, 1, 2].map(idx => `
+                <div class="flex flex-col items-center bg-[#0d121c] p-2.5 border-2 border-yellow-300/70">
+                  <button data-idx="${idx}" data-dir="1" class="l1-dd-btn px-2 py-1 text-yellow-300 font-pixel text-xs cursor-pointer">▲</button>
+                  <span id="l1-dd-${idx}" class="font-pixel text-2xl text-white my-1 w-8">0</span>
+                  <button data-idx="${idx}" data-dir="-1" class="l1-dd-btn px-2 py-1 text-yellow-300 font-pixel text-xs cursor-pointer">▼</button>
+                </div>
+              `).join('')}
+            </div>
+            <button id="btn-l1-open" class="px-6 py-2.5 pixel-btn bg-amber-300 text-slate-950 font-pixel text-xs cursor-pointer">
+              Unlock Door
+            </button>
+          </div>
+        `);
+
+        document.querySelectorAll('.l1-dd-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            sound.playDialTick();
+            const idx = Number(btn.dataset.idx);
+            const dir = Number(btn.dataset.dir);
+            digits[idx] = (digits[idx] + dir + 10) % 10;
+            document.getElementById(`l1-dd-${idx}`).textContent = digits[idx];
+          });
+        });
+
+        document.getElementById('btn-l1-open').addEventListener('click', () => {
+          if (digits.join('') === '532') {
+            state.l1.doorUnlocked = true;
+            closeModal();
+            triggerDoorTransition(2, 'Candlelit Holiday Study', 'Soft candlelight flickers inside the quiet holiday library...');
+          } else {
+            sound.playClick();
+            showToast('Not quite. Crown the tree, read the tag order, and count the bulbs.');
+          }
+        });
+      });
+    }
+
+    // ==========================================================================
+    // 9. ROOM 2: CANDLELIT HOLIDAY STUDY
+    // ==========================================================================
+    function renderLevel2() {
+      const wrapper = document.getElementById('svg-room-wrapper');
+      wrapper.innerHTML = `
+        <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+          <rect width="1200" height="530" fill="#1c1926"/>
+          <rect y="390" width="1200" height="140" fill="#291d18"/>
+          <rect y="530" width="1200" height="170" fill="#362015"/>
+          <line x1="0" y1="530" x2="1200" y2="530" stroke="#78350f" stroke-width="4"/>
+
+          <!-- Fairy Lights -->
+          ${[110, 260, 410, 560, 710, 860, 1010].map((x, idx) => `
+            <rect x="${x}" y="${38 + (idx % 2) * 10}" width="8" height="8" fill="${idx % 2 === 0 ? '#fde047' : '#fb7185'}" class="star-twinkle"/>
+          `).join('')}
+
+          <!-- HOTSPOT 1: PIXEL BOOKSHELF -->
+          <g id="hs-l2-bookshelf" class="hotspot" transform="translate(75, 130)">
+            <rect x="0" y="0" width="210" height="400" fill="#451a03" stroke="#78350f" stroke-width="4"/>
+            <rect x="14" y="18" width="182" height="105" fill="#261004"/>
+            <rect x="14" y="142" width="182" height="105" fill="#261004"/>
+            <rect x="14" y="266" width="182" height="114" fill="#261004"/>
+            <rect x="24" y="45" width="18" height="78" fill="#991b1b"/>
+            <rect x="46" y="38" width="22" height="85" fill="#065f46"/>
+            <rect x="72" y="50" width="16" height="73" fill="#d97706"/>
+            <rect x="118" y="42" width="20" height="81" fill="#1d4ed8"/>
+            <rect x="142" y="48" width="24" height="75" fill="#991b1b"/>
+            ${!state.l2.foundMatches ? `
+              <rect x="115" y="228" width="28" height="16" fill="#dc2626" stroke="#fde047" stroke-width="1.5"/>
+            ` : ''}
+            <rect x="30" y="170" width="20" height="77" fill="#047857"/>
+            <rect x="54" y="176" width="18" height="71" fill="#b45309"/>
+            <rect class="hover-outline" x="-4" y="-4" width="218" height="408"/>
+          </g>
+
+          <!-- HOTSPOT 2: FROSTED WINTER WINDOW & SECRET PARCHMENT -->
+          <g id="hs-l2-window" class="hotspot" transform="translate(345, 95)">
+            <rect x="0" y="0" width="220" height="230" fill="#0f172a" stroke="#78350f" stroke-width="6"/>
+            <rect x="165" y="28" width="20" height="20" fill="#fef08a"/>
+            <rect x="4" y="185" width="212" height="41" fill="#e2e8f0"/>
+            <rect x="108" y="0" width="4" height="230" fill="#78350f"/>
+            <rect x="0" y="112" width="220" height="4" fill="#78350f"/>
+            <!-- Hanging Parchment Scroll -->
+            <rect x="242" y="30" width="84" height="110" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+            ${state.l2.parchmentRevealed ? `
+              <text x="284" y="75" text-anchor="middle" fill="#991b1b" font-family="Silkscreen, monospace" font-size="11" font-weight="bold">★6 ♣2</text>
+              <text x="284" y="96" text-anchor="middle" fill="#991b1b" font-family="Silkscreen, monospace" font-size="11" font-weight="bold">🔔9 ❄4</text>
+            ` : `
+              <rect x="260" y="68" width="48" height="4" fill="#fde68a"/>
+              <rect x="260" y="82" width="48" height="4" fill="#fde68a"/>
+            `}
+            <rect class="hover-outline" x="-4" y="-4" width="336" height="238"/>
+          </g>
+
+          <!-- HOTSPOT 3: CANDLELIT WRITING DESK & SYMBOL LOCKBOX -->
+          <g id="hs-l2-desk" class="hotspot" transform="translate(370, 385)">
+            <rect x="16" y="64" width="16" height="122" fill="#451a03"/>
+            <rect x="248" y="64" width="16" height="122" fill="#451a03"/>
+            <rect x="0" y="48" width="280" height="18" fill="#78350f" stroke="#451a03" stroke-width="3"/>
+            <rect x="40" y="32" width="64" height="16" fill="#fef3c7" stroke="#92400e" stroke-width="2"/>
+            ${!state.l2.foundFlint ? `
+              <rect x="122" y="24" width="14" height="24" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+            ` : ''}
+            <rect x="165" y="22" width="52" height="26" fill="#7f1d1d" stroke="#facc15" stroke-width="2"/>
+            <rect class="hover-outline" x="-4" y="18" width="288" height="172"/>
+          </g>
+
+          <!-- Decorated Pixel Pine -->
+          <g transform="translate(680, 138)">
+            ${renderPixelChristmasTreeSVG(0, 0, true)}
+          </g>
+
+          <!-- HOTSPOT 4: CRIMSON & BRASS STUDY DOOR -->
+          <g id="hs-l2-door" class="hotspot" transform="translate(945, 135)">
+            <rect x="-12" y="-12" width="204" height="428" fill="#451a03" stroke="#facc15" stroke-width="3"/>
+            <rect id="l2-door-spill" x="0" y="0" width="180" height="404" fill="#fef08a" opacity="0"/>
+
+            <g id="l2-door-leaf">
+              <rect x="0" y="0" width="180" height="404" fill="#881337" stroke="#facc15" stroke-width="3"/>
+              <rect x="22" y="24" width="136" height="145" fill="#4c0519" stroke="#f59e0b" stroke-width="2"/>
+              <rect x="22" y="204" width="136" height="172" fill="#4c0519" stroke="#f59e0b" stroke-width="2"/>
+              <rect x="124" y="178" width="38" height="44" fill="#facc15" stroke="#451a03" stroke-width="2"/>
+              <rect x="141" y="193" width="4" height="14" fill="#1c1917"/>
+            </g>
+            <rect class="hover-outline" x="-16" y="-16" width="212" height="436"/>
+          </g>
+        </svg>
+      `;
+
+      // Bind Room 2 Hotspots
+      document.getElementById('hs-l2-bookshelf').addEventListener('click', () => {
+        sound.playClick();
+        openModal('Holiday Bookshelf', `
+          <div class="space-y-4 text-center">
+            <p class="text-sm text-amber-100/90">Leather-bound winter tales line the cedar shelves.</p>
+            ${!state.l2.foundMatches ? `
+              <button id="btn-take-matches" class="px-5 py-2.5 pixel-btn bg-amber-300 text-slate-950 font-pixel text-xs cursor-pointer">
+                Take Box of Matches
+              </button>
+            ` : `<p class="text-xs text-emerald-300 font-semibold">✓ You already took the Box of Matches.</p>`}
+          </div>
+        `);
+        const btn = document.getElementById('btn-take-matches');
+        if (btn) {
+          btn.addEventListener('click', () => {
+            state.l2.foundMatches = true;
+            addItem('matches');
+            renderLevel2();
+            closeModal();
+          });
+        }
+      });
+
+      document.getElementById('hs-l2-desk').addEventListener('click', () => {
+        sound.playClick();
+        if (!state.l2.foundFlint) {
+          openModal('Candlelit Writing Desk', `
+            <div class="space-y-4 text-center">
+              <p class="text-sm text-amber-100/90">A candle holder sits beside a crimson lockbox marked with four holiday symbols.</p>
+              <button id="btn-take-flint" class="px-5 py-2.5 pixel-btn bg-amber-300 text-slate-950 font-pixel text-xs cursor-pointer">
+                Take Candle & Flint Striker
+              </button>
+            </div>
+          `);
+          document.getElementById('btn-take-flint').addEventListener('click', () => {
+            state.l2.foundFlint = true;
+            addItem('flint_box');
+            renderLevel2();
+            closeModal();
+          });
+          return;
+        }
+
+        if (state.l2.lockboxSolved) {
+          openModal('Desk Symbol Lockbox (Opened)', `
+            <div class="text-center space-y-2">
+              <div class="font-pixel text-xs text-emerald-300">✓ Lockbox Solved (6 - 2 - 9 - 4)</div>
+              <p class="text-sm text-slate-300">You already claimed the Crimson Study Key. Select it in your satchel to unlock the Study Door.</p>
+            </div>
+          `);
+          return;
+        }
+
+        let boxDigits = [0, 0, 0, 0];
+        openModal('Desk Symbol Lockbox', `
+          <div class="space-y-4 text-center">
+            <p class="text-sm text-amber-100/90">Decode each symbol using the parchment key revealed by candlelight:</p>
+            <div class="grid grid-cols-4 gap-2 max-w-md mx-auto">
+              ${['Star', 'Holly', 'Bell', 'Snow'].map((sym, idx) => `
+                <div class="flex flex-col items-center bg-[#0d121c] p-2.5 border-2 border-yellow-300/70">
+                  <span class="font-pixel text-[10px] text-amber-300 mb-1">${sym}</span>
+                  <button data-idx="${idx}" data-dir="1" class="l2-box-btn px-2 py-0.5 text-yellow-300 font-pixel text-xs cursor-pointer">▲</button>
+                  <span id="l2-box-${idx}" class="font-pixel text-xl text-white my-1 w-7">0</span>
+                  <button data-idx="${idx}" data-dir="-1" class="l2-box-btn px-2 py-0.5 text-yellow-300 font-pixel text-xs cursor-pointer">▼</button>
+                </div>
+              `).join('')}
+            </div>
+            <button id="btn-l2-lockbox" class="px-6 py-2.5 pixel-btn bg-amber-300 text-slate-950 font-pixel text-xs cursor-pointer">
+              Open Lockbox
+            </button>
+          </div>
+        `);
+
+        document.querySelectorAll('.l2-box-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            sound.playDialTick();
+            const idx = Number(btn.dataset.idx);
+            const dir = Number(btn.dataset.dir);
+            boxDigits[idx] = (boxDigits[idx] + dir + 10) % 10;
+            document.getElementById(`l2-box-${idx}`).textContent = boxDigits[idx];
+          });
+        });
+
+        document.getElementById('btn-l2-lockbox').addEventListener('click', () => {
+          if (boxDigits.join('') === '6294') {
+            state.l2.lockboxSolved = true;
+            addItem('study_key');
+            sound.playUnlock();
+            showToast('Lockbox opened! You received the Crimson Study Key!');
+            closeModal();
+          } else {
+            sound.playClick();
+            showToast('Incorrect code. Warm the window parchment with your lit candle to read the symbol key.');
+          }
+        });
+      });
+
+      document.getElementById('hs-l2-window').addEventListener('click', () => {
+        sound.playClick();
+        if (!state.l2.parchmentRevealed && state.selectedItem === 'lit_candle') {
+          state.l2.parchmentRevealed = true;
+          sound.playUnlock();
+          showToast('Warmth reveals the symbol key: Star=6, Holly=2, Bell=9, Snow=4!');
+          renderLevel2();
+        }
+
+        openModal('Frosted Window & Hanging Parchment', `
+          <div class="space-y-4 text-center">
+            ${!state.l2.parchmentRevealed ? `
+              <p class="text-sm text-amber-100/90">Snowflakes drift peacefully outside. Beside the glass hangs a parchment with invisible heat-ink—it needs a <span class="text-yellow-300 font-semibold">Warm Lit Candle</span>.</p>
+            ` : `
+              <div class="parchment-card p-5 text-stone-900 border-2 border-amber-600 space-y-2">
+                <div class="font-pixel text-xs text-red-900">Warm-Ink Symbol Cipher</div>
+                <p class="font-pixel text-sm sm:text-base text-stone-900 leading-relaxed">
+                  STAR = 6 &nbsp;•&nbsp; HOLLY = 2<br/>
+                  BELL = 9 &nbsp;•&nbsp; SNOW = 4
+                </p>
+              </div>
+            `}
+          </div>
+        `);
+      });
+
+      document.getElementById('hs-l2-door').addEventListener('click', () => {
+        sound.playClick();
+        if (state.doorOpening) return;
+
+        openModal('Crimson & Brass Study Door', `
+          <div class="space-y-4 text-center">
+            <p class="text-sm text-amber-100/90">A brass key lock secures the heavy crimson study door.</p>
+            <button id="btn-l2-open" class="px-6 py-2.5 pixel-btn bg-amber-300 text-slate-950 font-pixel text-xs cursor-pointer">
+              ${state.selectedItem === 'study_key' ? 'Turn Crimson Study Key' : 'Try Study Door'}
+            </button>
+          </div>
+        `);
+
+        document.getElementById('btn-l2-open').addEventListener('click', () => {
+          if (state.selectedItem === 'study_key') {
+            state.l2.doorUnlocked = true;
+            removeItem('study_key');
+            closeModal();
+            triggerDoorTransition(3, 'Midnight Conservatory', 'Silver starlight shines through frosted glass arches...');
+          } else {
+            sound.playClick();
+            showToast('Locked! Solve the desk symbol lockbox to get the Crimson Study Key.');
+          }
+        });
+      });
+    }
+
+    // ==========================================================================
+    // 10. ROOM 3: MIDNIGHT STARLIGHT CONSERVATORY
+    // ==========================================================================
+    function renderLevel3() {
+      const wrapper = document.getElementById('svg-room-wrapper');
+      wrapper.innerHTML = `
+        <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+          <rect width="1200" height="530" fill="#091124"/>
+          ${Array.from({ length: 28 }, (_, i) => `
+            <rect x="${(i * 149) % 1160 + 20}" y="${(i * 67) % 310 + 20}" width="4" height="4" fill="#fef9c3" class="star-twinkle"/>
+          `).join('')}
+          <rect x="210" y="70" width="28" height="28" fill="#fef08a"/>
+          <rect x="220" y="66" width="22" height="22" fill="#091124"/>
+
+          <line x1="300" y1="0" x2="300" y2="530" stroke="#334155" stroke-width="6"/>
+          <line x1="600" y1="0" x2="600" y2="530" stroke="#334155" stroke-width="6"/>
+          <line x1="900" y1="0" x2="900" y2="530" stroke="#334155" stroke-width="6"/>
+
+          <rect y="530" width="1200" height="170" fill="#1e293b"/>
+          <line x1="0" y1="530" x2="1200" y2="530" stroke="#94a3b8" stroke-width="4"/>
+
+          <!-- HOTSPOT 1: FROST PLANTER -->
+          <g id="hs-l3-planter" class="hotspot" transform="translate(80, 380)">
+            <rect x="10" y="60" width="150" height="90" fill="#1e3a5f" stroke="#7dd3fc" stroke-width="3"/>
+            <rect x="26" y="20" width="24" height="40" fill="#bae6fd"/>
+            <rect x="64" y="8" width="28" height="52" fill="#e0f2fe"/>
+            <rect x="106" y="26" width="24" height="34" fill="#7dd3fc"/>
+            ${!state.l3.foundSunShard ? `
+              <rect x="72" y="34" width="14" height="14" fill="#facc15" stroke="#ffffff" stroke-width="1.5"/>
+            ` : ''}
+            <rect class="hover-outline" x="4" y="2" width="162" height="154"/>
+          </g>
+
+          <!-- HOTSPOT 2: BRASS GRAMOPHONE TABLE -->
+          <g id="hs-l3-gramophone" class="hotspot" transform="translate(320, 385)">
+            <rect x="14" y="64" width="14" height="112" fill="#451a03"/>
+            <rect x="148" y="64" width="14" height="112" fill="#451a03"/>
+            <rect x="0" y="48" width="176" height="18" fill="#78350f" stroke="#451a03" stroke-width="3"/>
+            <rect x="26" y="22" width="56" height="26" fill="#92400e" stroke="#facc15" stroke-width="2"/>
+            <polygon points="54,22 84,-12 102,8 66,22" fill="#facc15" stroke="#fef08a" stroke-width="1.5"/>
+            ${!state.l3.foundBrassLens ? `
+              <rect x="108" y="26" width="20" height="20" fill="#bae6fd" stroke="#facc15" stroke-width="2"/>
+            ` : ''}
+            <rect x="136" y="28" width="30" height="20" fill="#1e293b" stroke="#facc15" stroke-width="1.5"/>
+            <rect class="hover-outline" x="-4" y="-16" width="184" height="196"/>
+          </g>
+
+          <!-- HOTSPOT 3: FOUR HANGING PIXEL CHIMES -->
+          <g id="hs-l3-chimes" class="hotspot" transform="translate(555, 110)">
+            <rect x="0" y="0" width="270" height="16" fill="#78350f" stroke="#facc15" stroke-width="2"/>
+            <g transform="translate(26, 16)">
+              <line x1="16" y1="0" x2="16" y2="28" stroke="#e2e8f0" stroke-width="2"/>
+              <rect x="4" y="28" width="24" height="26" fill="#ef4444" stroke="#fecaca" stroke-width="2"/>
+            </g>
+            <g transform="translate(86, 16)">
+              <line x1="16" y1="0" x2="16" y2="28" stroke="#e2e8f0" stroke-width="2"/>
+              <rect x="4" y="28" width="24" height="26" fill="#22c55e" stroke="#bbf7d0" stroke-width="2"/>
+            </g>
+            <g transform="translate(146, 16)">
+              <line x1="16" y1="0" x2="16" y2="28" stroke="#e2e8f0" stroke-width="2"/>
+              <rect x="4" y="28" width="24" height="26" fill="#facc15" stroke="#fef9c3" stroke-width="2"/>
+            </g>
+            <g transform="translate(206, 16)">
+              <line x1="16" y1="0" x2="16" y2="28" stroke="#e2e8f0" stroke-width="2"/>
+              <rect x="4" y="28" width="24" height="26" fill="#38bdf8" stroke="#e0f2fe" stroke-width="2"/>
+            </g>
+            <rect class="hover-outline" x="-6" y="-6" width="282" height="86"/>
+          </g>
+
+          <!-- Snowy Pixel Pine -->
+          <g transform="translate(690, 138)">
+            ${renderPixelChristmasTreeSVG(0, 0, true)}
+          </g>
+
+          <!-- HOTSPOT 4: FINAL WHITE & GOLD CATHEDRAL DOOR -->
+          <g id="hs-l3-door" class="hotspot" transform="translate(945, 135)">
+            <rect x="-12" y="-12" width="204" height="428" fill="#cbd5e1" stroke="#facc15" stroke-width="3"/>
+            <rect id="l3-door-spill" x="0" y="0" width="180" height="404" fill="#fef9c3" opacity="0"/>
+
+            <g id="l3-door-leaf">
+              <rect x="0" y="0" width="180" height="404" fill="#f8fafc" stroke="#d97706" stroke-width="3"/>
+              <rect x="22" y="24" width="136" height="145" fill="#f1f5f9" stroke="#f59e0b" stroke-width="2"/>
+              <rect x="22" y="204" width="136" height="172" fill="#f1f5f9" stroke="#f59e0b" stroke-width="2"/>
+              <rect x="74" y="80" width="32" height="32" fill="#facc15" stroke="#b45309" stroke-width="2"/>
+              <rect x="128" y="182" width="32" height="40" fill="#facc15" stroke="#78350f" stroke-width="2"/>
+              <rect x="142" y="196" width="4" height="12" fill="#1c1917"/>
+            </g>
+            <rect class="hover-outline" x="-16" y="-16" width="212" height="436"/>
+          </g>
+        </svg>
+      `;
+
+      // Bind Room 3 Hotspots
+      document.getElementById('hs-l3-planter').addEventListener('click', () => {
+        sound.playClick();
+        openModal('Frost Conservatory Planter', `
+          <div class="space-y-4 text-center">
+            <p class="text-sm text-amber-100/90">Crystalline pixel ice formations sparkle inside the planter.</p>
+            ${!state.l3.foundSunShard ? `
+              <button id="btn-take-shard" class="px-5 py-2.5 pixel-btn bg-amber-300 text-slate-950 font-pixel text-xs cursor-pointer">
+                Take Stained-Glass Sun Shard
+              </button>
+            ` : `<p class="text-xs text-emerald-300 font-semibold">✓ You already took the Stained-Glass Sun Shard.</p>`}
+          </div>
+        `);
+        const btn = document.getElementById('btn-take-shard');
+        if (btn) {
+          btn.addEventListener('click', () => {
+            state.l3.foundSunShard = true;
+            addItem('sun_shard');
+            renderLevel3();
+            closeModal();
+          });
+        }
+      });
+
+      document.getElementById('hs-l3-gramophone').addEventListener('click', () => {
+        sound.playClick();
+
+        if (!state.l3.foundBrassLens) {
+          openModal('Brass Gramophone Table', `
+            <div class="space-y-4 text-center">
+              <p class="text-sm text-amber-100/90">A polished brass telescope lens rests beside the gramophone horn.</p>
+              <button id="btn-take-lens" class="px-5 py-2.5 pixel-btn bg-amber-300 text-slate-950 font-pixel text-xs cursor-pointer">
+                Take Brass Telescope Lens
+              </button>
+            </div>
+          `);
+          document.getElementById('btn-take-lens').addEventListener('click', () => {
+            state.l3.foundBrassLens = true;
+            addItem('brass_lens');
+            renderLevel3();
+            closeModal();
+          });
+          return;
+        }
+
+        if (!state.l3.chimesSolved) {
+          openModal('Gramophone & Observatory Seal', `
+            <div class="space-y-4 text-center">
+              <div class="parchment-card p-4 text-stone-900 border-2 border-amber-600 space-y-1.5">
+                <div class="font-pixel text-xs text-red-900">Observatory Cipher Key</div>
+                <p class="font-pixel text-xs sm:text-sm text-stone-900">
+                  BLUE = 8 &nbsp;•&nbsp; GOLD = 4<br/>
+                  RED = 1 &nbsp;•&nbsp; GREEN = 9
+                </p>
+              </div>
+              <p class="text-xs text-amber-100/80">Ring the four hanging chimes first to unlock the 4-digit seal dial.</p>
+            </div>
+          `);
+          return;
+        }
+
+        if (state.l3.observatoryCodeSolved) {
+          openModal('Observatory Seal (Aligned)', `
+            <div class="text-center space-y-2">
+              <div class="font-pixel text-xs text-emerald-300">✓ Observatory Seal Aligned (8 - 4 - 1 - 9)</div>
+              <p class="text-sm text-slate-300">Combine the Filigree Key Frame and Golden Star Crest in your satchel to forge the Master Yuletide Key.</p>
+            </div>
+          `);
+          return;
+        }
+
+        let obsDigits = [0, 0, 0, 0];
+        openModal('Observatory 4-Digit Seal Dial', `
+          <div class="space-y-4 text-center">
+            <p class="text-sm text-amber-100/90">Enter the 4 digits matching your chime order (<span class="text-sky-300">Blue</span> → <span class="text-yellow-300">Gold</span> → <span class="text-red-300">Red</span> → <span class="text-emerald-300">Green</span>).</p>
+            <div class="parchment-card p-2.5 text-stone-900 border border-amber-600 max-w-xs mx-auto font-pixel text-[11px]">
+              BLUE=8 • GOLD=4 • RED=1 • GREEN=9
+            </div>
+            <div class="flex justify-center gap-2.5">
+              ${[0, 1, 2, 3].map(idx => `
+                <div class="flex flex-col items-center bg-[#0d121c] p-2.5 border-2 border-yellow-300/70">
+                  <button data-idx="${idx}" data-dir="1" class="l3-obs-btn px-2 py-0.5 text-yellow-300 font-pixel text-xs cursor-pointer">▲</button>
+                  <span id="l3-obs-${idx}" class="font-pixel text-xl text-white my-1 w-7">0</span>
+                  <button data-idx="${idx}" data-dir="-1" class="l3-obs-btn px-2 py-0.5 text-yellow-300 font-pixel text-xs cursor-pointer">▼</button>
+                </div>
+              `).join('')}
+            </div>
+            <button id="btn-l3-obs-submit" class="px-6 py-2.5 pixel-btn bg-amber-300 text-slate-950 font-pixel text-xs cursor-pointer">
+              Engage Observatory Seal
+            </button>
+          </div>
+        `);
+
+        document.querySelectorAll('.l3-obs-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            sound.playDialTick();
+            const idx = Number(btn.dataset.idx);
+            const dir = Number(btn.dataset.dir);
+            obsDigits[idx] = (obsDigits[idx] + dir + 10) % 10;
+            document.getElementById(`l3-obs-${idx}`).textContent = obsDigits[idx];
+          });
+        });
+
+        document.getElementById('btn-l3-obs-submit').addEventListener('click', () => {
+          if (obsDigits.join('') === '8419') {
+            state.l3.observatoryCodeSolved = true;
+            addItem('golden_crest');
+            sound.playUnlock();
+            showToast('Observatory seal aligned (8-4-1-9)! You received the Golden Star Crest!');
+            closeModal();
+          } else {
+            sound.playClick();
+            showToast('Not quite. Match the digits for Blue → Gold → Red → Green (8-4-1-9).');
+          }
+        });
+      });
+
+      document.getElementById('hs-l3-chimes').addEventListener('click', () => {
+        sound.playClick();
+        if (!state.l3.chimesFocused && state.selectedItem === 'starlight_lens') {
+          state.l3.chimesFocused = true;
+          sound.playUnlock();
+          showToast('Starlight focuses on the bells! Order revealed: Blue → Gold → Red → Green.');
+        }
+
+        if (!state.l3.chimesFocused) {
+          openModal('Four Hanging Conservatory Chimes', `
+            <div class="space-y-3 text-center">
+              <p class="text-sm text-amber-100/90">Faint star-etchings cover the four bells, too dim to read clearly without focusing starlight.</p>
+              <p class="text-xs text-amber-200/80">Combine the Sun Shard and Brass Lens into a <span class="text-yellow-300 font-semibold">Starlight Focusing Lens</span>, select it, and tap the chimes.</p>
+            </div>
+          `);
+          return;
+        }
+
+        if (state.l3.chimesSolved) {
+          openModal('Four Hanging Chimes', `
+            <div class="text-center space-y-2">
+              <div class="font-pixel text-xs text-emerald-300">✓ Chime Melody Completed (Blue → Gold → Red → Green)</div>
+              <p class="text-sm text-slate-300">You claimed the Filigree Key Frame. Now set the 4-digit seal on the Gramophone Table (8-4-1-9).</p>
+            </div>
+          `);
+          return;
+        }
+
+        const notes = { Red: 523.25, Green: 659.25, Gold: 783.99, Blue: 1046.5 };
+        const expected = ['Blue', 'Gold', 'Red', 'Green'];
+        let progress = [];
+
+        openModal('Four Hanging Conservatory Chimes', `
+          <div class="space-y-4 text-center">
+            <div class="parchment-card p-2.5 text-stone-900 border border-amber-600 max-w-sm mx-auto font-pixel text-xs">
+              FOCUSED MELODY: BLUE → GOLD → RED → GREEN
+            </div>
+            <div id="chime-progress-display" class="font-pixel text-xs text-yellow-300 min-h-[20px]">Sequence: —</div>
+            <div class="grid grid-cols-4 gap-3 max-w-sm mx-auto">
+              <button data-color="Red" class="chime-btn p-4 bg-red-700 hover:bg-red-600 border-2 border-red-200 font-pixel text-xs text-white cursor-pointer">Red</button>
+              <button data-color="Green" class="chime-btn p-4 bg-emerald-700 hover:bg-emerald-600 border-2 border-emerald-200 font-pixel text-xs text-white cursor-pointer">Green</button>
+              <button data-color="Gold" class="chime-btn p-4 bg-amber-500 hover:bg-amber-400 border-2 border-yellow-100 font-pixel text-xs text-slate-950 cursor-pointer">Gold</button>
+              <button data-color="Blue" class="chime-btn p-4 bg-sky-600 hover:bg-sky-500 border-2 border-sky-200 font-pixel text-xs text-white cursor-pointer">Blue</button>
+            </div>
+          </div>
+        `);
+
+        document.querySelectorAll('.chime-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const color = btn.dataset.color;
+            sound.playBellNote(notes[color], 0.9, 0.12);
+            progress.push(color);
+            document.getElementById('chime-progress-display').textContent = `Sequence: ${progress.join(' → ')}`;
+
+            const stepIdx = progress.length - 1;
+            if (progress[stepIdx] !== expected[stepIdx]) {
+              progress = [];
+              setTimeout(() => {
+                const disp = document.getElementById('chime-progress-display');
+                if (disp) disp.textContent = 'Wrong note — try Blue → Gold → Red → Green';
+              }, 250);
+              return;
+            }
+
+            if (progress.length === 4) {
+              state.l3.chimesSolved = true;
+              sound.playUnlock();
+              addItem('ornament_core');
+              showToast('Chimes harmonized! Received Filigree Key Frame — now enter 8-4-1-9 on the Gramophone seal.');
+              closeModal();
+            }
+          });
+        });
+      });
+
+      document.getElementById('hs-l3-door').addEventListener('click', () => {
+        sound.playClick();
+        if (state.doorOpening) return;
+
+        openModal('Final White & Gold Cathedral Christmas Door', `
+          <div class="space-y-4 text-center">
+            <p class="text-sm text-amber-100/90">Beyond this final door waits the secret left for you beneath the winter stars.</p>
+            <button id="btn-l3-open-final" class="px-6 py-3 pixel-btn bg-amber-300 text-slate-950 font-pixel text-xs cursor-pointer">
+              ${state.selectedItem === 'master_key' ? 'Turn Master Yuletide Key' : 'Inspect Final Keyhole'}
+            </button>
+          </div>
+        `);
+
+        document.getElementById('btn-l3-open-final').addEventListener('click', () => {
+          if (!state.l3.observatoryCodeSolved) {
+            sound.playClick();
+            showToast('Align the 4-digit Observatory Seal (8-4-1-9) on the Gramophone Table first.');
+            return;
+          }
+          if (state.selectedItem === 'master_key') {
+            state.l3.doorUnlocked = true;
+            removeItem('master_key');
+            closeModal();
+            triggerGrandFinale();
+          } else {
+            showToast('Combine the Filigree Key Frame and Golden Star Crest to forge the Master Yuletide Key.');
+          }
+        });
+      });
+    }
+
+    // ==========================================================================
+    // 11. ANIMATED DOOR TRANSITIONS & GRAND ROMANTIC FINALE
+    // ==========================================================================
+    function triggerDoorTransition(nextLevel, nextTitle, nextDesc) {
+      state.doorOpening = true;
+      sound.playDoorOpen();
+
+      if (state.level === 1) {
+        document.getElementById('l1-door-spill').classList.add('golden-spill');
+        document.getElementById('l1-door-leaf').classList.add('door-open-left');
+      } else if (state.level === 2) {
+        document.getElementById('l2-door-spill').classList.add('golden-spill');
+        document.getElementById('l2-door-leaf').classList.add('door-open-left');
+      }
+
+      setTimeout(() => {
+        const overlay = document.getElementById('transition-overlay');
+        const card = document.getElementById('transition-card');
+        document.getElementById('trans-eyebrow').textContent = `Room ${state.level} Unlocked`;
+        document.getElementById('trans-title').textContent = nextTitle;
+        document.getElementById('trans-desc').textContent = nextDesc;
+
+        overlay.classList.remove('hidden');
+        overlay.classList.add('flex');
+        setTimeout(() => {
+          card.classList.remove('opacity-0');
+          card.classList.add('opacity-100');
+        }, 40);
+
+        setTimeout(() => {
+          loadLevel(nextLevel);
+          card.classList.remove('opacity-100');
+          card.classList.add('opacity-0');
+          setTimeout(() => {
+            overlay.classList.add('hidden');
+            overlay.classList.remove('flex');
+            state.doorOpening = false;
+          }, 450);
+        }, 1700);
+      }, 950);
+    }
+
+    function triggerGrandFinale() {
+      if (!state.l1.doorUnlocked || !state.l2.doorUnlocked || !state.l3.doorUnlocked) {
+        return;
+      }
+      state.doorOpening = true;
+      sound.playDoorOpen();
+
+      document.getElementById('l3-door-spill').classList.add('golden-spill');
+      document.getElementById('l3-door-leaf').classList.add('door-open-left');
+
+      setTimeout(() => {
+        const finale = document.getElementById('finale-screen');
+        finale.classList.remove('hidden');
+        finale.classList.add('flex');
+        [523.25, 659.25, 783.99, 987.77, 1174.66].forEach((freq, idx) => {
+          setTimeout(() => sound.playBellNote(freq, 2.8, 0.08), idx * 240);
+        });
+      }, 1350);
+    }
+
+    document.getElementById('wax-seal-trigger').addEventListener('click', () => {
+      sound.playUnlock();
+      document.getElementById('envelope-stage').classList.add('hidden');
+      document.getElementById('letter-stage').classList.remove('hidden');
+    });
+
+    document.getElementById('btn-replay-game').addEventListener('click', () => {
+      sound.playClick();
+      state = initialState();
+      document.getElementById('finale-screen').classList.add('hidden');
+      document.getElementById('finale-screen').classList.remove('flex');
+      document.getElementById('envelope-stage').classList.remove('hidden');
+      document.getElementById('letter-stage').classList.add('hidden');
+      loadLevel(1);
+    });
+
+    // ==========================================================================
+    // 12. LEVEL LOADER & BOOTSTRAP
+    // ==========================================================================
+    function loadLevel(lvl) {
+      state.level = lvl;
+      state.selectedItem = null;
+      state.combineSource = null;
+
+      [1, 2, 3].forEach(n => {
+        const badge = document.getElementById(`badge-lvl-${n}`);
+        if (n === lvl) {
+          badge.className = 'px-2.5 py-1 text-xs font-pixel bg-amber-300 text-slate-950 border border-amber-200';
+        } else if (n < lvl) {
+          badge.className = 'px-2.5 py-1 text-xs font-pixel bg-emerald-700 text-white border border-emerald-400';
+        } else {
+          badge.className = 'px-2.5 py-1 text-xs font-pixel bg-slate-800 text-slate-400 border border-slate-700';
+        }
+      });
+
+      const titles = {
+        1: ['Cozy Hearth & Pine', 'Search the hearth, crown the pixel tree, and unlock the Pine Door.'],
+        2: ['Candlelit Holiday Study', 'Light the candle, reveal the window cipher, and unlock the Study Door.'],
+        3: ['Midnight Conservatory', 'Focus starlight on the chimes, align the observatory dial, and open the Final Door.']
+      };
+
+      document.getElementById('room-title').textContent = titles[lvl][0];
+      document.getElementById('room-subtitle').textContent = titles[lvl][1];
+
+      if (lvl === 1) renderLevel1();
+      if (lvl === 2) renderLevel2();
+      if (lvl === 3) renderLevel3();
+
+      renderInventory();
+    }
+
+    document.getElementById('btn-start-game').addEventListener('click', () => {
+      sound.init();
+      sound.playUnlock();
+      document.getElementById('start-screen').classList.add('hidden');
+      loadLevel(1);
+    });
+
+    document.getElementById('btn-audio').addEventListener('click', () => {
+      sound.toggleMute();
+    });
+
+    window.addEventListener('load', () => {
+      initSnow();
+    });
+  </script>
+</body>
+</html>
